@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Weekly food tracker</title>
+<title>Food tracker</title>
 <meta name="theme-color" content="#1f6f5c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -20,6 +20,8 @@ h1{font-size:18px;font-weight:600;margin:0 0 8px}
 .day{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;text-align:center;font-size:13px;cursor:pointer;min-width:52px}
 .day b{display:block;font-size:14px}
 .day.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.day.today:not(.on){border-color:var(--accent);border-width:2px}
+.wk{flex:0 0 auto;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--muted);align-self:center;padding:0 2px}
 .who{display:flex;gap:6px;margin-top:8px}
 .who button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px;font-size:13px;cursor:pointer}
 .who button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
@@ -73,7 +75,7 @@ details[open] summary::before{content:"\25BE  "}
 </head>
 <body>
 <header>
-  <h1>Weekly food tracker</h1>
+  <h1>Food plan: 29 Nov to 12 Dec</h1>
   <div class="days" id="days"></div>
   <div class="who" id="who">
     <button data-w="both" class="on">Both</button>
@@ -92,26 +94,27 @@ const store = {
 };
 let who = store.get("wft-who", "both");
 let dayIdx = store.get("wft-day", null);
-if (dayIdx === null || dayIdx >= DATA.days.length) {
-  const t = DOW[new Date().getDay()];
-  dayIdx = Math.max(0, DATA.days.findIndex(d => d.day === t));
-}
+const todayIso = (() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; })();
+const todayIdx = DATA.days.findIndex(d => d.iso === todayIso);
+if (todayIdx >= 0 && store.get("wft-lastopen", "") !== todayIso) dayIdx = todayIdx;
+store.set("wft-lastopen", todayIso);
+if (dayIdx === null || dayIdx >= DATA.days.length) dayIdx = todayIdx >= 0 ? todayIdx : (todayIso > DATA.days[DATA.days.length-1].iso ? DATA.days.length-1 : 0);
 let eaten = store.get("wft-eaten", {});
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
 function renderDays(){
   const el = document.getElementById("days");
-  el.innerHTML = DATA.days.map((d,i) => `<button class="day ${i===dayIdx?"on":""}" data-i="${i}"><b>${d.day}</b>${esc(d.date)}</button>`).join("");
+  el.innerHTML = DATA.days.map((d,i) => (i>0 && d.week!==DATA.days[i-1].week ? `<span class="wk">Week ${d.week}</span>` : (i===0 ? `<span class="wk">Week ${d.week}</span>` : "")) + `<button class="day ${i===dayIdx?"on":""} ${d.iso===todayIso?"today":""}" data-i="${i}"><b>${d.day}</b>${esc(d.date)}</button>`).join("");
   el.querySelectorAll(".day").forEach(b => b.onclick = () => { dayIdx = +b.dataset.i; store.set("wft-day", dayIdx); render(); });
   const on = el.querySelector(".on"); if (on) on.scrollIntoView({inline:"center", block:"nearest"});
 }
 
 function people(){ return who === "both" ? ["A","C"] : [who]; }
 
-function bar(label, val, target, unit, ceiling){
+function bar(label, val, target, unit, ceiling, noFlag){
   const pct = Math.min(100, Math.round(val / target * 100));
-  const over = ceiling ? val > target : val > target * 1.1;
+  const over = noFlag ? false : (ceiling ? val > target : val > target * 1.1);
   return `<div class="bar">${label} <span class="n">${Math.round(val)}${unit}</span> / ${target}${unit}<div class="track"><div class="fill ${over?"over":""}" style="width:${pct}%"></div></div></div>`;
 }
 
@@ -119,8 +122,8 @@ function renderTotals(d){
   const rows = people().map(p => {
     const t = d.totals[p], g = DATA.targets[p];
     return `<div class="trow"><div class="tname ${p}">${NAMES[p]}</div><div class="bars">
-      ${bar("kcal", t.kcal, g.kcal, "")}${bar("Protein", t.p, g.p, "g")}${bar("Carbs", t.c, g.c, "g")}
-      ${bar("Fat", t.f, g.f, "g")}${bar("Fibre", t.fib, g.fib, "g")}${bar("Sodium", t.na, g.na, "mg", true)}
+      ${bar("kcal", t.kcal, g.kcal, "")}${bar("Protein", t.p, g.p, "g", false, true)}${bar("Carbs", t.c, g.c, "g")}
+      ${bar("Fat", t.f, g.f, "g")}${bar("Fibre", t.fib, g.fib, "g", false, true)}${bar("Sodium", t.na, g.na, "mg", true)}
     </div></div>`;
   }).join("");
   return `<section class="totals"><h2>${esc(d.day)} ${esc(d.date)}: day totals</h2>${rows}</section>`;

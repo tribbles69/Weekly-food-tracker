@@ -55,6 +55,11 @@ F = {
  "pb": (610, 26.0, 12, 50, 7.0, 120),
  "granola": (440, 9.0, 62, 15, 6.0, 50),
  "berries": (35, 0.9, 6, 0.2, 3.0, 2),
+ "peppers": (30, 1.0, 5, 0.3, 1.7, 3),
+ "broccoli": (35, 3.5, 3, 0.6, 3.0, 10),
+ "mozzarella_light": (165, 19.0, 1, 9.0, 0, 400),
+ "panko": (370, 12.0, 75, 2.0, 3.0, 300),
+ "potato_mash": (77, 2.0, 17, 0.1, 1.8, 6),
 }
 
 NAMES = {
@@ -71,7 +76,7 @@ NAMES = {
  "chicken_breast":"Chicken breast (raw)","savoy":"Savoy cabbage","beansprouts":"Beansprouts",
  "soy_rs":"Reduced-salt soy sauce","kidney":"Kidney beans (drained)","black_beans":"Black beans (drained)",
  "butter_beans":"Butter beans (drained)","baking_potato":"Baking potato","mushrooms":"Mushrooms",
- "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit",
+ "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit","peppers":"Peppers","broccoli":"Tenderstem broccoli","mozzarella_light":"Light mozzarella","panko":"Panko breadcrumbs (egg-free)","potato_mash":"Potatoes, for mash",
 }
 
 def macro(items):
@@ -94,7 +99,7 @@ WEEKDAY_BFAST = {"name":"Yoghurt and granola with fruit",
   "steps":["Aaron: slice a banana on top. Chelsea: take the frozen fruit out the night before so it's thawed by morning, or microwave it for 30 seconds.","Spoon the yoghurt into a bowl, then add the fruit and the granola on top. Weigh the granola: it's easy to pour double.","Aaron: a pint of milk with it. Chelsea: a slice of toast if you want it."]}
 
 DAYS = [
- {"day":"Sun","date":"29 Nov",
+ {"day":"Sun","date":"29 Nov","iso":"2026-11-29","week":1,
   "breakfast":{"name":"Beans on toast with cheese",
      "A":{"bread":80,"beans":200,"cheddar":15,"milk":568},"C":{"bread":80,"beans":200,"cheddar":15},
      "steps":["Warm the beans gently in a pan.","Toast the bread, pile the beans on and grate the cheese over.","Aaron: a pint of milk with it."]},
@@ -106,7 +111,7 @@ DAYS = [
      "C":{"pork_roast":150,"tin_pot":200,"oil":5,"parsnip":80,"carrot":80,"swede":80,"red_cabbage":80,"gravy":80},
      "batch":"Cooks the whole 1.5kg shoulder. Any leftover goes in Monday's lunch.",
      "steps":["Defrosted shoulder in at 220C for 30 min for the crackling, then 160C for about 2.5 hours until it pulls apart.","Drain and rinse 3 tins of new potatoes, pat dry, toss in 1 tbsp oil and roast for the last 45 min. Add the parsnips to the same tray.","Boil the carrot and swede together for 20 min and mash with black pepper.","Shred the red cabbage and simmer for 30 min with a splash of vinegar and a grated apple.","Skim the fat off the meat juices, add a low-salt stock cube and water, and thicken with a little cornflour.","Take the crackling off your plates. It's where most of the fat is."]}},
- {"day":"Mon","date":"30 Nov",
+ {"day":"Mon","date":"30 Nov","iso":"2026-11-30","week":1,
   "lunch":{"name":"Pork (or Nando's chicken), rice, peas and sweetcorn",
      "A":{"nandos":130,"rice_dry":70,"peas":80,"sweetcorn":60},"C":{"nandos":120,"rice_dry":75,"peas":80,"sweetcorn":60},
      "steps":["Boil a bag of rice.","Microwave the peas and sweetcorn.","Use leftover roast pork if it survived (same weight), otherwise the Nando's chicken."]},
@@ -115,7 +120,7 @@ DAYS = [
      "C":{"chicken_roast":140,"sweet_potato":200,"squash":150,"red_onion":60,"green_beans":100,"oil":5},
      "batch":"One whole small chicken. Anything left goes in Tuesday's salad.",
      "steps":["Oven to 200C. Sit the defrosted chicken in a big tray.","Chop the sweet potato, squash and red onion into chunks, toss with 1 tbsp oil, paprika and garlic, and spread them round the bird.","Roast for about 1 hr 20 min, until the juices run clear.","Microwave the green beans for the last few minutes.","Pull the meat off and leave the skin behind."]}},
- {"day":"Tue","date":"1 Dec",
+ {"day":"Tue","date":"1 Dec","iso":"2026-12-01","week":1,
   "lunch":{"name":"Mediterranean salad with tuna and chickpeas",
      "A":{"tuna":130,"chickpeas":100,"rocket":30,"little_gem":60,"cucumber":60,"red_onion":20,"olive_oil":5,"bread":40},
      "C":{"tuna":100,"chickpeas":120,"rocket":30,"little_gem":60,"cucumber":60,"red_onion":20,"olive_oil":8,"bread":40},
@@ -125,20 +130,20 @@ DAYS = [
      "C":{"pork_mince":110,"lentils_dry":30,"tomatoes":150,"red_onion":40,"fusilli_ww":85,"oil":3},
      "batch":"Double batch: 500g mince, 150g lentils, 3 tins of tomatoes. Tomorrow's lunch is the same portion again.",
      "steps":["Soften 2 chopped onions and garlic in 1 tbsp oil.","Brown the 500g mince and drain off any fat.","Add the 150g dry red lentils, 3 tins of chopped tomatoes, a tin of water, a low-salt stock cube and dried herbs.","Simmer for 25 min, stirring, until the lentils have melted in.","Cook the fusilli. Box up tomorrow's lunches before you serve."]}},
- {"day":"Wed","date":"2 Dec",
+ {"day":"Wed","date":"2 Dec","iso":"2026-12-02","week":1,
   "lunch":{"name":"Leftover bolognese","same_as":"Tue dinner"},
   "dinner":{"name":"Chicken, chickpea and spinach curry",
      "A":{"chicken_breast":180,"chickpeas":60,"tomatoes":120,"red_onion":40,"spinach":60,"light_yog_sauce":30,"rice_dry":60,"oil":3},
      "C":{"chicken_breast":130,"chickpeas":70,"tomatoes":120,"red_onion":40,"spinach":60,"light_yog_sauce":30,"rice_dry":75,"oil":3},
      "batch":"Double batch: about 750g chicken breast, 2 tins chickpeas, 2 tins tomatoes. Cook an extra bag of rice for Thursday's stir fry.",
      "steps":["Fry 2 onions, garlic and 3 tbsp curry powder in 1 tbsp oil for 3 min.","Add the diced chicken and brown it.","Add the tomatoes and drained chickpeas and simmer for 20 min.","Stir in the spinach (frozen is fine) until it wilts. Take it off the heat and stir in the yoghurt.","Serve with rice. Box up tomorrow's lunches."]}},
- {"day":"Thu","date":"3 Dec",
+ {"day":"Thu","date":"3 Dec","iso":"2026-12-03","week":1,
   "lunch":{"name":"Leftover curry","same_as":"Wed dinner"},
   "dinner":{"name":"Chicken stir fry on rice",
      "A":{"chicken_breast":170,"savoy":100,"green_beans":80,"beansprouts":80,"red_onion":40,"rice_dry":60,"oil":5,"soy_rs":5},
      "C":{"chicken_breast":130,"savoy":100,"green_beans":80,"beansprouts":80,"red_onion":40,"rice_dry":80,"oil":5,"soy_rs":5},
      "steps":["Slice the chicken thin and stir fry in 1 tbsp oil until it's cooked through. Take it out of the pan.","Stir fry the onion, green beans and shredded savoy for 4 min, then the beansprouts for 1 min.","Tip in Wednesday's spare cooked rice and fry until hot.","Put the chicken back in. Season with garlic, ginger and 1 tsp reduced-salt soy sauce each, and no more than that."]}},
- {"day":"Fri","date":"4 Dec",
+ {"day":"Fri","date":"4 Dec","iso":"2026-12-04","week":1,
   "lunch":{"name":"Tuna and butter bean salad",
      "A":{"tuna":130,"butter_beans":100,"little_gem":60,"cucumber":60,"red_onion":20,"olive_oil":5,"baking_potato":200},
      "C":{"tuna":100,"butter_beans":120,"little_gem":60,"cucumber":60,"red_onion":20,"olive_oil":8,"baking_potato":150},
@@ -148,7 +153,7 @@ DAYS = [
      "C":{"pork_mince":100,"kidney":70,"black_beans":70,"tomatoes":150,"red_onion":40,"sweetcorn":40,"rice_dry":75,"oil":3},
      "batch":"Double batch: 500g mince, a tin each of kidney and black beans, 3 tins of tomatoes. Saturday's lunch comes out of it.",
      "steps":["Soften 2 onions and garlic in 1 tbsp oil.","Brown the mince and drain off any fat.","Add 2 tsp each of chilli powder, cumin and smoked paprika and stir for 1 min.","Add the tomatoes, beans and sweetcorn and simmer for 25 min.","Serve on rice. Keep the rest for Saturday."]}},
- {"day":"Sat","date":"5 Dec",
+ {"day":"Sat","date":"5 Dec","iso":"2026-12-05","week":1,
   "breakfast":{"name":"Egg-free fry-up",
      "A":{"beans":200,"mushrooms":100,"bread":80,"oil":3,"milk":568},"C":{"beans":200,"mushrooms":100,"bread":80,"oil":3},
      "steps":["Fry the sliced mushrooms in a little oil.","Warm the beans.","Toast the bread and plate it all up. Aaron: a pint of milk."]},
@@ -162,10 +167,51 @@ DAYS = [
      "steps":["Cook the fusilli, adding the peas for the last 3 min.","Fry the sliced chicken in a dry non-stick pan until it's cooked through.","Drain the pasta, saving a splash of the water. Stir in the pesto (a level tablespoon each), the spinach and the chicken, and loosen it with the pasta water."]}},
 ]
 
-def resolve(meal, days):
+
+WEEK2 = [
+ {"day":"Sun","date":"6 Dec","iso":"2026-12-06","week":2,
+  "breakfast":DAYS[0]["breakfast"],"lunch":DAYS[0]["lunch"],"dinner":DAYS[0]["dinner"]},
+ {"day":"Mon","date":"7 Dec","iso":"2026-12-07","week":2,
+  "lunch":DAYS[1]["lunch"],
+  "dinner":{"name":"Chicken parmesan with Mediterranean veg and tenderstem broccoli",
+     "A":{"chicken_breast":190,"panko":15,"mozzarella_light":30,"tomatoes":100,"oil":5,"peppers":100,"red_onion":50,"squash":120,"broccoli":100},
+     "C":{"chicken_breast":140,"panko":15,"mozzarella_light":30,"tomatoes":100,"oil":5,"peppers":100,"red_onion":50,"squash":150,"broccoli":100,"tin_pot":150},
+     "steps":["Oven to 200C. Chop the peppers, red onion and squash into chunks, toss with 1 tbsp oil and dried oregano, and roast for 35 min.","Butterfly each chicken breast or bash it thin. Dip in a little milk, then press into the panko (no egg needed).","Bake the chicken on a lined tray for 18 min.","Spoon over tomatoes simmered with garlic and basil, top with torn light mozzarella, and bake for 7 more min until it bubbles.","Steam or boil the tenderstem for 4 min.","Chelsea: roasted tinned potatoes on the side if she wants the carbs (they're in her numbers)."]}},
+ {"day":"Tue","date":"8 Dec","iso":"2026-12-08","week":2,
+  "lunch":DAYS[2]["lunch"],
+  "dinner":{"name":"Pork and lentil meatballs in tomato sauce with fusilli",
+     "A":{"pork_mince":150,"lentils_dry":20,"panko":10,"tomatoes":150,"red_onion":40,"fusilli_ww":70,"oil":3,"spinach":40},
+     "C":{"pork_mince":110,"lentils_dry":25,"panko":10,"tomatoes":150,"red_onion":40,"fusilli_ww":85,"oil":3,"spinach":40},
+     "batch":"Double batch: 500g mince, 100g red lentils cooked and cooled, 60g panko, 3 tins of tomatoes. Tomorrow's lunch is the same portion again.",
+     "steps":["Boil the red lentils for 12 min, drain and let them cool.","Mix the mince, lentils, panko, grated garlic, dried herbs and a splash of milk. Roll into about 30 small meatballs.","Bake at 200C for 18 min, which is less greasy than frying.","Meanwhile, simmer the onion, garlic and tomatoes for 15 min. Add the meatballs and stir the spinach through.","Serve on fusilli. Box up tomorrow's lunches."]}},
+ {"day":"Wed","date":"9 Dec","iso":"2026-12-09","week":2,
+  "lunch":{"name":"Leftover meatballs","same_as":"Tue dinner"},
+  "dinner":{"name":"Chicken burrito bowls",
+     "A":{"chicken_breast":180,"black_beans":70,"sweetcorn":50,"peppers":80,"red_onion":40,"rice_dry":45,"little_gem":40,"yoghurt":40,"oil":4},
+     "C":{"chicken_breast":130,"black_beans":80,"sweetcorn":50,"peppers":80,"red_onion":40,"rice_dry":60,"little_gem":40,"yoghurt":40,"oil":4},
+     "batch":"Double batch: about 700g chicken, 2 tins of black beans. Tomorrow's lunch is the same bowl again.",
+     "steps":["Slice the chicken, peppers and onion. Toss with 1 tbsp oil, smoked paprika, cumin and garlic (no salt).","Fry or tray bake at 220C for 20 min.","Warm the black beans and sweetcorn together.","Build the bowls: rice, beans and corn, chicken and peppers, shredded lettuce, and a spoon of yoghurt as soured cream."]}},
+ {"day":"Thu","date":"10 Dec","iso":"2026-12-10","week":2,
+  "lunch":{"name":"Leftover burrito bowl","same_as":"Wed dinner"},
+  "dinner":{"name":"Chicken, mash, peas, carrots and gravy",
+     "A":{"chicken_breast":180,"potato_mash":250,"milk":40,"peas":80,"carrot":80,"gravy":80,"oil":3},
+     "C":{"chicken_breast":130,"potato_mash":300,"milk":40,"peas":80,"carrot":80,"gravy":80,"oil":3},
+     "steps":["Peel and chunk the potatoes and boil for 20 min. Drain and mash with the warm milk and black pepper. No butter needed, but a small knob won't hurt.","Season the chicken breasts with garlic and herbs and pan fry in 1 tsp oil, 6–7 min a side, or bake at 200C for 22 min.","Boil the carrots and peas.","Make the gravy with a low-salt stock cube and cornflour, not full-salt granules."]}},
+ {"day":"Fri","date":"11 Dec","iso":"2026-12-11","week":2,
+  "lunch":DAYS[5]["lunch"],"dinner":DAYS[5]["dinner"]},
+ {"day":"Sat","date":"12 Dec","iso":"2026-12-12","week":2,
+  "breakfast":DAYS[6]["breakfast"],"lunch":DAYS[6]["lunch"],
+  "dinner":{"name":"Chicken kebab wraps with garlic yoghurt",
+     "A":{"chicken_breast":190,"wrap":62,"little_gem":40,"cucumber":50,"red_onion":20,"red_cabbage":40,"yoghurt":50,"tin_pot":150,"oil":5},
+     "C":{"chicken_breast":130,"wrap":62,"little_gem":40,"cucumber":50,"red_onion":20,"red_cabbage":40,"yoghurt":50,"tin_pot":200,"oil":5},
+     "steps":["Marinate the sliced chicken in a spoon of yoghurt with cumin, paprika, garlic and lemon for 30 min if you have time.","Cook it in a hot pan or under the grill for 8–10 min.","Roast the tinned potatoes, drained and rinsed, with the oil and paprika as wedges.","Mix the rest of the yoghurt with grated garlic and a squeeze of lemon.","Fill the warmed wraps with chicken, shredded lettuce, cucumber, onion and red cabbage, then the garlic yoghurt."]}},
+]
+DAYS = DAYS + WEEK2
+
+def resolve(meal, days, week=1):
     if "same_as" in meal:
         d, slot = meal["same_as"].split()
-        src = next(x for x in days if x["day"] == d)[slot]
+        src = next(x for x in days if x["day"] == d and x["week"] == week)[slot]
         m = dict(src); m["name"] = meal["name"]; m["steps"] = ["Reheat until piping hot. Portions are the same as last night's."]
         m.pop("batch", None)
         return m
@@ -178,11 +224,11 @@ for d in DAYS:
     b = d.get("breakfast", WEEKDAY_BFAST)
     meals.append(("07:00","Breakfast",b))
     meals.append(("10:00","Snack",{"name":FIXED["snack10"]["name"],"A":FIXED["snack10"]["A"],"C":FIXED["snack10"]["C"],"steps":["Grab and go."]}))
-    meals.append(("12:00","Lunch",resolve(d["lunch"],DAYS)))
+    meals.append(("12:00","Lunch",resolve(d["lunch"],DAYS,d["week"])))
     meals.append(("14:00","Snack",{"name":"Bagel and yoghurt (Aaron) / grapes and yoghurt (Chelsea)","A":FIXED["snack2"]["A"],"C":FIXED["snack2"]["C"],"steps":["Aaron: bagel with jam, yoghurt on the side or the jam stirred in. Swap for 2 slices of toast and jam if you like.","Chelsea: grapes, a pot of yoghurt and a slice of toast with a thin layer of peanut butter."]}))
     if d["day"] not in ("Sat","Sun"):
         meals.append(("15:50","Post-gym",{"name":"Chicken wrap (Aaron)","A":FIXED["wrap"]["A"],"C":{},"steps":["Wrap with the Nando's chicken, spinach and cucumber. Eat before work at 4pm."]}))
-    meals.append(("19:00","Dinner",resolve(d["dinner"],DAYS)))
+    meals.append(("19:00","Dinner",resolve(d["dinner"],DAYS,d["week"])))
     dm = []
     tot = {"A":{k:0 for k in targets["A"]},"C":{k:0 for k in targets["A"]}}
     for time, slot, m in meals:
@@ -192,7 +238,7 @@ for d in DAYS:
             entry[who] = {"items":[{"name":NAMES[k],"g":g,"unit":"ml" if k in("milk",) else "g"} for k,g in items.items()],"macros":macro(items)}
             for k in tot[who]: tot[who][k] += entry[who]["macros"][k]
         dm.append(entry)
-    out.append({"day":d["day"],"date":d["date"],"meals":dm,"totals":tot})
+    out.append({"day":d["day"],"date":d["date"],"iso":d["iso"],"week":d["week"],"meals":dm,"totals":tot})
 
 for d in out:
     a, c = d["totals"]["A"], d["totals"]["C"]
