@@ -88,10 +88,10 @@ FIXED = {
  "snack2":  {"time":"14:00","name":"Pre-gym snack","A":{"bagel":85,"jam":15,"yoghurt":150},"C":{"grapes":100,"yoghurt":150,"bread":40,"pb":15}},
  "wrap":    {"time":"15:50","name":"Post-gym wrap","A":{"wrap":62,"nandos":100,"spinach":20,"cucumber":30},"C":{}},
 }
-WEEKDAY_BFAST = {"name":"Yoghurt, granola and frozen fruit",
-  "A":{"yoghurt":150,"granola":40,"berries":80,"milk":568},
+WEEKDAY_BFAST = {"name":"Yoghurt and granola with fruit",
+  "A":{"yoghurt":150,"granola":40,"banana":120,"milk":568},
   "C":{"yoghurt":150,"granola":40,"berries":80,"bread":40},
-  "steps":["Take the frozen fruit out the night before so it's thawed by morning, or microwave it for 30 seconds.","Spoon the yoghurt into a bowl, then add the fruit and the granola on top. Weigh the granola: it's easy to pour double.","Aaron: a pint of milk with it. Chelsea: a slice of toast if you want it."]}
+  "steps":["Aaron: slice a banana on top. Chelsea: take the frozen fruit out the night before so it's thawed by morning, or microwave it for 30 seconds.","Spoon the yoghurt into a bowl, then add the fruit and the granola on top. Weigh the granola: it's easy to pour double.","Aaron: a pint of milk with it. Chelsea: a slice of toast if you want it."]}
 
 DAYS = [
  {"day":"Sun","date":"29 Nov",
