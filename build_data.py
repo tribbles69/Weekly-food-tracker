@@ -61,6 +61,9 @@ F = {
  "panko": (370, 12.0, 75, 2.0, 3.0, 300),
  "potato_mash": (77, 2.0, 17, 0.1, 1.8, 6),
  "rice_cakes": (390, 8.0, 81, 3.0, 3.0, 10),
+ "beef_roast": (175, 30.0, 0, 6.0, 0, 55),
+ "lamb_roast": (235, 26.0, 0, 14.5, 0, 70),
+ "sprouts": (42, 3.4, 4, 0.3, 4.1, 10),
 }
 
 NAMES = {
@@ -77,7 +80,7 @@ NAMES = {
  "chicken_breast":"Chicken breast (raw)","savoy":"Savoy cabbage","beansprouts":"Beansprouts",
  "soy_rs":"Reduced-salt soy sauce","kidney":"Kidney beans (drained)","black_beans":"Black beans (drained)",
  "butter_beans":"Butter beans (drained)","baking_potato":"Baking potato","mushrooms":"Mushrooms",
- "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit","peppers":"Peppers","broccoli":"Tenderstem broccoli","mozzarella_light":"Light mozzarella","panko":"Panko breadcrumbs (egg-free)","potato_mash":"Potatoes, for mash","rice_cakes":"Unsalted rice cakes (about 5)",
+ "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit","peppers":"Peppers","broccoli":"Tenderstem broccoli","mozzarella_light":"Light mozzarella","panko":"Panko breadcrumbs (egg-free)","potato_mash":"Potatoes, for mash","rice_cakes":"Unsalted rice cakes (about 5)","beef_roast":"Roast beef (cooked, lean)","lamb_roast":"Roast lamb shoulder (cooked, fat trimmed)","sprouts":"Brussels sprouts",
 }
 
 def macro(items):
@@ -209,6 +212,23 @@ WEEK2 = [
 ]
 DAYS = DAYS + WEEK2
 
+# --- 28 Nov haul: beef roast Sun 29, beef leftovers Mon, lamb Thu (week 1 only) ---
+DAYS[0]["dinner"] = {"name":"Roast beef dinner",
+  "A":{"beef_roast":220,"tin_pot":200,"oil":5,"sprouts":80,"savoy":80,"broccoli":80,"gravy":80},
+  "C":{"beef_roast":160,"tin_pot":200,"oil":5,"sprouts":80,"savoy":80,"broccoli":80,"gravy":80},
+  "batch":"A 1.5kg raw joint gives roughly 1kg of cooked beef. Dinner for three uses about 550g. Keep about 450g back for Monday's lunch and the Mon and Tue wraps, and slice it thin while it's cold.",
+  "steps":["Take the joint out of the fridge 30 min before. Rub it with pepper and a little oil, no salt.","Brown it at 220C for 20 min, then turn down to 180C. Give it 20 min per 500g for medium (about 1 hr for 1.5kg), or 25 min per 500g for well done.","Rest it under foil for 20 min before carving. That's when the roasties finish.","Drain and rinse 3 tins of new potatoes, pat dry, toss in 1 tbsp oil and roast at 200C for 45 min.","Halve the sprouts and roast them on the potato tray for the last 25 min.","Steam or boil the broccoli and shredded cabbage for 4–5 min.","Make the gravy from the tray juices (skim the fat), a low-salt stock cube and cornflour."]}
+DAYS[1]["lunch"] = {"name":"Cold roast beef with rice, peas and sweetcorn",
+  "A":{"beef_roast":140,"rice_dry":70,"peas":80,"sweetcorn":60},"C":{"beef_roast":110,"rice_dry":75,"peas":80,"sweetcorn":60},
+  "steps":["Boil a bag of rice.","Microwave the peas and sweetcorn.","Slice the cold beef thin. It's good cold, or warmed briefly in a splash of leftover gravy."]}
+DAYS[1]["wrap_meat"] = "beef_roast"
+DAYS[2]["wrap_meat"] = "beef_roast"
+DAYS[4]["dinner"] = {"name":"Slow-roast lamb shoulder with roast veg",
+  "A":{"lamb_roast":150,"sweet_potato":120,"squash":100,"red_onion":40,"green_beans":80,"oil":3},
+  "C":{"lamb_roast":110,"sweet_potato":150,"squash":120,"red_onion":40,"green_beans":80,"tin_pot":100,"oil":3},
+  "batch":"One 600g shoulder gives about 350g of meat for the three of you. Chelsea puts it in at 4pm, so it's ready at 7pm.",
+  "steps":["4pm: rub the lamb with garlic, rosemary and pepper. Sit it in a tin with a splash of water, cover tightly with foil, and cook at 160C.","6:15pm: take the foil off and turn the oven up to 200C. Put the chunked sweet potato, squash and red onion (tossed in 1 tsp oil) in a tray beside it.","7pm: rest the lamb for 10 min. Pull it apart and leave the fatty bits behind; shoulder is fattier than the pork or beef.","Microwave the green beans. Chelsea: warm some tinned potatoes in with the veg if she wants them."]}
+
 def resolve(meal, days, week=1):
     if "same_as" in meal:
         d, slot = meal["same_as"].split()
@@ -228,7 +248,11 @@ for d in DAYS:
     meals.append(("12:00","Lunch",resolve(d["lunch"],DAYS,d["week"])))
     meals.append(("14:00","Snack",{"name":"Rice cakes and yoghurt (Aaron) / grapes and yoghurt (Chelsea)","A":FIXED["snack2"]["A"],"C":FIXED["snack2"]["C"],"steps":["Aaron: unsalted rice cakes with jam, yoghurt on the side. They carry almost no salt, where a bagel has about 370mg. A bagel or 2 slices of toast with jam still work as an occasional swap.","Chelsea: grapes, a pot of yoghurt and a slice of toast with a thin layer of peanut butter."]}))
     if d["day"] not in ("Sat","Sun"):
-        meals.append(("15:50","Post-gym",{"name":"Chicken wrap (Aaron)","A":FIXED["wrap"]["A"],"C":{},"steps":["Wrap with the Nando's chicken, spinach and cucumber. Eat before work at 4pm."]}))
+        wm = d.get("wrap_meat")
+        wa = dict(FIXED["wrap"]["A"])
+        if wm:
+            wa.pop("nandos"); wa = {"wrap":62, wm:100, "spinach":20, "cucumber":30}
+        meals.append(("15:50","Post-gym",{"name":("Beef wrap (Aaron)" if wm=="beef_roast" else "Chicken wrap (Aaron)"),"A":wa,"C":{},"steps":[("Wrap with the cold roast beef, spinach and cucumber. It's lower in salt than the Nando's." if wm=="beef_roast" else "Wrap with the Nando's chicken, spinach and cucumber.")+" Eat before work at 4pm."]}))
     meals.append(("19:00","Dinner",resolve(d["dinner"],DAYS,d["week"])))
     dm = []
     tot = {"A":{k:0 for k in targets["A"]},"C":{k:0 for k in targets["A"]}}
