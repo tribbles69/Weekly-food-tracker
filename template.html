@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weekly food tracker</title>
+<meta name="theme-color" content="#1f6f5c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2db;--accent:#1f6f5c;--accent-soft:#e1f2ec;--warn:#b5651d;--warn-soft:#fbeee0;--bad:#b3261e;--a:#1f6f5c;--c:#8a3f73;--a-soft:#e1f2ec;--c-soft:#f6e6f0}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1e1e1e;--ink:#ecebe7;--muted:#a19f99;--line:#2e2e2c;--accent:#5dcaa5;--accent-soft:#16332b;--warn:#f0a050;--warn-soft:#3a2a18;--bad:#f28b82;--a:#5dcaa5;--c:#e39bcf;--a-soft:#16332b;--c-soft:#3a2234}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;font-weight:600;margin:0 0 8px}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;text-align:center;font-size:13px;cursor:pointer;min-width:52px}
+.day b{display:block;font-size:14px}
+.day.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.who{display:flex;gap:6px;margin-top:8px}
+.who button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px;font-size:13px;cursor:pointer}
+.who button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:12px 14px 40px;max-width:680px;margin:0 auto}
+.totals{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.totals h2{font-size:14px;margin:0 0 8px;font-weight:600}
+.trow{margin-bottom:10px}
+.trow:last-child{margin-bottom:0}
+.tname{font-size:13px;font-weight:600;margin-bottom:4px}
+.tname.A{color:var(--a)}.tname.C{color:var(--c)}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px}
+.bar{font-size:12px;color:var(--muted)}
+.bar .n{color:var(--ink);font-weight:600}
+.track{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:2px}
+.fill{height:100%;background:var(--accent)}
+.fill.over{background:var(--warn)}
+.meal{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.mhead{display:flex;gap:10px;align-items:flex-start;padding:12px 14px 8px}
+.time{font-size:12px;color:var(--muted);min-width:40px;padding-top:2px}
+.mtitle{flex:1}
+.slot{font-size:12px;color:var(--muted);text-transform:none}
+.mname{font-weight:600;font-size:15px}
+.people{display:grid;gap:8px;padding:0 14px 10px}
+.person{border-radius:10px;padding:8px 10px}
+.person.A{background:var(--a-soft)}.person.C{background:var(--c-soft)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pname{font-weight:600;font-size:13px}
+.person.A .pname{color:var(--a)}.person.C .pname{color:var(--c)}
+.eat{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+.eat input{width:18px;height:18px;accent-color:var(--accent)}
+.items{margin:6px 0 4px;padding:0;list-style:none;font-size:13px}
+.items li{display:flex;justify-content:space-between;gap:8px;padding:1px 0}
+.items .g{color:var(--muted);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chip{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.chip.na-hi{border-color:var(--warn);color:var(--warn)}
+.none{font-size:13px;color:var(--muted);padding:4px 0}
+details{border-top:1px solid var(--line)}
+summary{padding:10px 14px;font-size:13px;color:var(--accent);cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"\25B8  "}
+details[open] summary::before{content:"\25BE  "}
+.recipe{padding:0 14px 12px;font-size:14px}
+.recipe ol{margin:0;padding-left:20px}
+.recipe li{margin-bottom:4px}
+.batch{background:var(--warn-soft);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:8px}
+.batch b{color:var(--warn)}
+.foot{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6}
+.eaten .mname{opacity:.55;text-decoration:line-through}
+</style>
+</head>
+<body>
+<header>
+  <h1>Weekly food tracker</h1>
+  <div class="days" id="days"></div>
+  <div class="who" id="who">
+    <button data-w="both" class="on">Both</button>
+    <button data-w="A">Aaron</button>
+    <button data-w="C">Chelsea</button>
+  </div>
+</header>
+<main id="main"></main>
+<script>
+const DATA = __DATA__;
+const NAMES = {A:"Aaron", C:"Chelsea"};
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let who = store.get("wft-who", "both");
+let dayIdx = store.get("wft-day", null);
+if (dayIdx === null || dayIdx >= DATA.days.length) {
+  const t = DOW[new Date().getDay()];
+  dayIdx = Math.max(0, DATA.days.findIndex(d => d.day === t));
+}
+let eaten = store.get("wft-eaten", {});
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function renderDays(){
+  const el = document.getElementById("days");
+  el.innerHTML = DATA.days.map((d,i) => `<button class="day ${i===dayIdx?"on":""}" data-i="${i}"><b>${d.day}</b>${esc(d.date)}</button>`).join("");
+  el.querySelectorAll(".day").forEach(b => b.onclick = () => { dayIdx = +b.dataset.i; store.set("wft-day", dayIdx); render(); });
+  const on = el.querySelector(".on"); if (on) on.scrollIntoView({inline:"center", block:"nearest"});
+}
+
+function people(){ return who === "both" ? ["A","C"] : [who]; }
+
+function bar(label, val, target, unit, ceiling){
+  const pct = Math.min(100, Math.round(val / target * 100));
+  const over = ceiling ? val > target : val > target * 1.1;
+  return `<div class="bar">${label} <span class="n">${Math.round(val)}${unit}</span> / ${target}${unit}<div class="track"><div class="fill ${over?"over":""}" style="width:${pct}%"></div></div></div>`;
+}
+
+function renderTotals(d){
+  const rows = people().map(p => {
+    const t = d.totals[p], g = DATA.targets[p];
+    return `<div class="trow"><div class="tname ${p}">${NAMES[p]}</div><div class="bars">
+      ${bar("kcal", t.kcal, g.kcal, "")}${bar("Protein", t.p, g.p, "g")}${bar("Carbs", t.c, g.c, "g")}
+      ${bar("Fat", t.f, g.f, "g")}${bar("Fibre", t.fib, g.fib, "g")}${bar("Sodium", t.na, g.na, "mg", true)}
+    </div></div>`;
+  }).join("");
+  return `<section class="totals"><h2>${esc(d.day)} ${esc(d.date)}: day totals</h2>${rows}</section>`;
+}
+
+function renderMeal(d, m, mi){
+  const ps = people().filter(p => m[p].items.length);
+  if (!ps.length) return "";
+  const allEaten = ps.every(p => eaten[`${d.day}-${mi}-${p}`]);
+  const blocks = ps.map(p => {
+    const x = m[p], k = `${d.day}-${mi}-${p}`, mac = x.macros;
+    return `<div class="person ${p}">
+      <div class="ptop"><span class="pname">${NAMES[p]}</span>
+        <label class="eat"><input type="checkbox" data-k="${k}" ${eaten[k]?"checked":""}>Eaten</label></div>
+      <ul class="items">${x.items.map(it => `<li><span>${esc(it.name)}</span><span class="g">${it.g}${it.unit}</span></li>`).join("")}</ul>
+      <div class="chips"><span class="chip">${mac.kcal} kcal</span><span class="chip">P ${mac.p}g</span><span class="chip">C ${mac.c}g</span><span class="chip">F ${mac.f}g</span><span class="chip">Fibre ${mac.fib}g</span><span class="chip ${mac.na>700?"na-hi":""}">Na ${mac.na}mg</span></div>
+    </div>`;
+  }).join("");
+  const recipe = (m.steps && m.steps.length) || m.batch ? `<details><summary>Recipe</summary><div class="recipe">${m.batch?`<div class="batch"><b>Cook for the household:</b> ${esc(m.batch)}</div>`:""}<ol>${m.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div></details>` : "";
+  return `<article class="meal ${allEaten?"eaten":""}">
+    <div class="mhead"><div class="time">${m.time}</div><div class="mtitle"><div class="slot">${esc(m.slot)}</div><div class="mname">${esc(m.name)}</div></div></div>
+    <div class="people">${blocks}</div>${recipe}</article>`;
+}
+
+function render(){
+  renderDays();
+  document.querySelectorAll("#who button").forEach(b => b.classList.toggle("on", b.dataset.w === who));
+  const d = DATA.days[dayIdx];
+  const main = document.getElementById("main");
+  main.innerHTML = renderTotals(d) + d.meals.map((m,i) => renderMeal(d, m, i)).join("") +
+    `<p class="foot">The macros are estimates from typical UK label values. Log what you actually eat in Cronometer. Portions are for you two, so give MJ a child's portion at dinner and the weekend lunches. Sodium is shown in orange when a single meal goes over 700mg, or a day goes over 2,400mg.</p>`;
+  main.querySelectorAll(".eat input").forEach(cb => cb.onchange = () => { eaten[cb.dataset.k] = cb.checked; store.set("wft-eaten", eaten); render(); });
+}
+document.querySelectorAll("#who button").forEach(b => b.onclick = () => { who = b.dataset.w; store.set("wft-who", who); render(); });
+render();
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
