@@ -60,6 +60,7 @@ F = {
  "mozzarella_light": (165, 19.0, 1, 9.0, 0, 400),
  "panko": (370, 12.0, 75, 2.0, 3.0, 300),
  "potato_mash": (77, 2.0, 17, 0.1, 1.8, 6),
+ "rice_cakes": (390, 8.0, 81, 3.0, 3.0, 10),
 }
 
 NAMES = {
@@ -76,7 +77,7 @@ NAMES = {
  "chicken_breast":"Chicken breast (raw)","savoy":"Savoy cabbage","beansprouts":"Beansprouts",
  "soy_rs":"Reduced-salt soy sauce","kidney":"Kidney beans (drained)","black_beans":"Black beans (drained)",
  "butter_beans":"Butter beans (drained)","baking_potato":"Baking potato","mushrooms":"Mushrooms",
- "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit","peppers":"Peppers","broccoli":"Tenderstem broccoli","mozzarella_light":"Light mozzarella","panko":"Panko breadcrumbs (egg-free)","potato_mash":"Potatoes, for mash",
+ "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit","peppers":"Peppers","broccoli":"Tenderstem broccoli","mozzarella_light":"Light mozzarella","panko":"Panko breadcrumbs (egg-free)","potato_mash":"Potatoes, for mash","rice_cakes":"Unsalted rice cakes (about 5)",
 }
 
 def macro(items):
@@ -90,13 +91,13 @@ def macro(items):
 # Fixed slots (every day). A = Aaron, C = Chelsea
 FIXED = {
  "snack10": {"time":"10:00","name":"Fruit","A":{"apple":150},"C":{"apple":150}},
- "snack2":  {"time":"14:00","name":"Pre-gym snack","A":{"bagel":85,"jam":15,"yoghurt":150},"C":{"grapes":100,"yoghurt":150,"bread":40,"pb":15}},
+ "snack2":  {"time":"14:00","name":"Pre-gym snack","A":{"rice_cakes":40,"jam":20,"yoghurt":150},"C":{"grapes":100,"yoghurt":150,"bread":40,"pb":15}},
  "wrap":    {"time":"15:50","name":"Post-gym wrap","A":{"wrap":62,"nandos":100,"spinach":20,"cucumber":30},"C":{}},
 }
 WEEKDAY_BFAST = {"name":"Yoghurt and granola with fruit",
   "A":{"yoghurt":150,"granola":40,"banana":120,"milk":568},
-  "C":{"yoghurt":150,"granola":40,"berries":80,"bread":40},
-  "steps":["Aaron: slice a banana on top. Chelsea: take the frozen fruit out the night before so it's thawed by morning, or microwave it for 30 seconds.","Spoon the yoghurt into a bowl, then add the fruit and the granola on top. Weigh the granola: it's easy to pour double.","Aaron: a pint of milk with it. Chelsea: a slice of toast if you want it."]}
+  "C":{"yoghurt":150,"granola":40,"berries":80,"milk":200},
+  "steps":["Aaron: slice a banana on top. Chelsea: take the frozen fruit out the night before so it's thawed by morning, or microwave it for 30 seconds.","Spoon the yoghurt into a bowl, then add the fruit and the granola on top. Weigh the granola: it's easy to pour double.","Aaron: a pint of milk with it. Chelsea: a glass of milk (200ml) with it, for iodine and calcium."]}
 
 DAYS = [
  {"day":"Sun","date":"29 Nov","iso":"2026-11-29","week":1,
@@ -225,7 +226,7 @@ for d in DAYS:
     meals.append(("07:00","Breakfast",b))
     meals.append(("10:00","Snack",{"name":FIXED["snack10"]["name"],"A":FIXED["snack10"]["A"],"C":FIXED["snack10"]["C"],"steps":["Grab and go."]}))
     meals.append(("12:00","Lunch",resolve(d["lunch"],DAYS,d["week"])))
-    meals.append(("14:00","Snack",{"name":"Bagel and yoghurt (Aaron) / grapes and yoghurt (Chelsea)","A":FIXED["snack2"]["A"],"C":FIXED["snack2"]["C"],"steps":["Aaron: bagel with jam, yoghurt on the side or the jam stirred in. Swap for 2 slices of toast and jam if you like.","Chelsea: grapes, a pot of yoghurt and a slice of toast with a thin layer of peanut butter."]}))
+    meals.append(("14:00","Snack",{"name":"Rice cakes and yoghurt (Aaron) / grapes and yoghurt (Chelsea)","A":FIXED["snack2"]["A"],"C":FIXED["snack2"]["C"],"steps":["Aaron: unsalted rice cakes with jam, yoghurt on the side. They carry almost no salt, where a bagel has about 370mg. A bagel or 2 slices of toast with jam still work as an occasional swap.","Chelsea: grapes, a pot of yoghurt and a slice of toast with a thin layer of peanut butter."]}))
     if d["day"] not in ("Sat","Sun"):
         meals.append(("15:50","Post-gym",{"name":"Chicken wrap (Aaron)","A":FIXED["wrap"]["A"],"C":{},"steps":["Wrap with the Nando's chicken, spinach and cucumber. Eat before work at 4pm."]}))
     meals.append(("19:00","Dinner",resolve(d["dinner"],DAYS,d["week"])))
