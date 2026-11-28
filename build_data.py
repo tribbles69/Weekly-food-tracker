@@ -53,6 +53,8 @@ F = {
  "pesto":      (450, 5.0, 4, 45, 1.0, 1200),
  "light_yog_sauce": (55, 10.0, 4, 0.2, 0, 50),
  "pb": (610, 26.0, 12, 50, 7.0, 120),
+ "granola": (440, 9.0, 62, 15, 6.0, 50),
+ "berries": (35, 0.9, 6, 0.2, 3.0, 2),
 }
 
 NAMES = {
@@ -69,7 +71,7 @@ NAMES = {
  "chicken_breast":"Chicken breast (raw)","savoy":"Savoy cabbage","beansprouts":"Beansprouts",
  "soy_rs":"Reduced-salt soy sauce","kidney":"Kidney beans (drained)","black_beans":"Black beans (drained)",
  "butter_beans":"Butter beans (drained)","baking_potato":"Baking potato","mushrooms":"Mushrooms",
- "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter",
+ "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit",
 }
 
 def macro(items):
@@ -86,10 +88,10 @@ FIXED = {
  "snack2":  {"time":"14:00","name":"Pre-gym snack","A":{"bagel":85,"jam":15,"yoghurt":150},"C":{"grapes":100,"yoghurt":150,"bread":40,"pb":15}},
  "wrap":    {"time":"15:50","name":"Post-gym wrap","A":{"wrap":62,"nandos":100,"spinach":20,"cucumber":30},"C":{}},
 }
-WEEKDAY_BFAST = {"name":"Toast, yoghurt and banana",
-  "A":{"bread":40,"yoghurt":150,"banana":120,"milk":568},
-  "C":{"bread":80,"yoghurt":150,"banana":120},
-  "steps":["Toast the bread (no butter, or a thin scrape of jam).","Spoon the yoghurt into a bowl and slice the banana on top.","Aaron: a pint of milk with it."]}
+WEEKDAY_BFAST = {"name":"Yoghurt, granola and frozen fruit",
+  "A":{"yoghurt":150,"granola":40,"berries":80,"milk":568},
+  "C":{"yoghurt":150,"granola":40,"berries":80,"bread":40},
+  "steps":["Take the frozen fruit out the night before so it's thawed by morning, or microwave it for 30 seconds.","Spoon the yoghurt into a bowl, then add the fruit and the granola on top. Weigh the granola: it's easy to pour double.","Aaron: a pint of milk with it. Chelsea: a slice of toast if you want it."]}
 
 DAYS = [
  {"day":"Sun","date":"29 Nov",
