@@ -214,8 +214,8 @@ DAYS = DAYS + WEEK2
 
 # --- 28 Nov haul: beef roast Sun 29, beef leftovers Mon, lamb Thu (week 1 only) ---
 DAYS[0]["dinner"] = {"name":"Roast beef dinner",
-  "A":{"beef_roast":220,"tin_pot":200,"oil":5,"sprouts":80,"savoy":80,"broccoli":80,"gravy":80},
-  "C":{"beef_roast":160,"tin_pot":200,"oil":5,"sprouts":80,"savoy":80,"broccoli":80,"gravy":80},
+  "A":{"beef_roast":250,"tin_pot":280,"oil":8,"sprouts":80,"savoy":80,"broccoli":80,"gravy":80},
+  "C":{"beef_roast":170,"tin_pot":280,"oil":8,"sprouts":80,"savoy":80,"broccoli":80,"gravy":80},
   "batch":"A 1.5kg raw joint gives roughly 1kg of cooked beef. Dinner for three uses about 550g. Keep about 450g back for Monday's lunch and the Mon and Tue wraps, and slice it thin while it's cold.",
   "steps":["Take the joint out of the fridge 30 min before. Rub it with pepper and a little oil, no salt.","Brown it at 220C for 20 min, then turn down to 180C. Give it 20 min per 500g for medium (about 1 hr for 1.5kg), or 25 min per 500g for well done.","Rest it under foil for 20 min before carving. That's when the roasties finish.","Drain and rinse 3 tins of new potatoes, pat dry, toss in 1 tbsp oil and roast at 200C for 45 min.","Halve the sprouts and roast them on the potato tray for the last 25 min.","Steam or boil the broccoli and shredded cabbage for 4–5 min.","Make the gravy from the tray juices (skim the fat), a low-salt stock cube and cornflour."]}
 DAYS[1]["lunch"] = {"name":"Cold roast beef with rice, peas and sweetcorn",
