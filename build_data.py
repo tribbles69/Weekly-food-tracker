@@ -229,6 +229,20 @@ DAYS[4]["dinner"] = {"name":"Slow-roast lamb shoulder with roast veg",
   "batch":"One 600g shoulder gives about 350g of meat for the three of you. Chelsea puts it in at 4pm, so it's ready at 7pm.",
   "steps":["4pm: rub the lamb with garlic, rosemary and pepper. Sit it in a tin with a splash of water, cover tightly with foil, and cook at 160C.","6:15pm: take the foil off and turn the oven up to 200C. Put the chunked sweet potato, squash and red onion (tossed in 1 tsp oil) in a tray beside it.","7pm: rest the lamb for 10 min. Pull it apart and leave the fatty bits behind; shoulder is fattier than the pork or beef.","Microwave the green beans. Chelsea: warm some tinned potatoes in with the veg if she wants them."]}
 
+# --- 30 Nov: leftover shredded chicken in Tue lunch; lamb moved to Tue; bolognese Wed, curry Thu ---
+_tuna_salad = dict(DAYS[2]["lunch"]); _bolog = DAYS[2]["dinner"]; _curry = dict(DAYS[3]["dinner"]); _lamb = DAYS[4]["dinner"]
+DAYS[2]["lunch"] = {"name":"Mediterranean salad with leftover chicken and chickpeas",
+  "A":{"chicken_roast":120,"chickpeas":100,"rocket":30,"little_gem":60,"cucumber":60,"red_onion":20,"olive_oil":5,"bread":40},
+  "C":{"chicken_roast":80,"chickpeas":120,"rocket":30,"little_gem":60,"cucumber":60,"red_onion":20,"olive_oil":8,"bread":40},
+  "steps":["Rinse and drain the chickpeas.","Toss the rocket, little gem, cucumber and finely sliced red onion together.","Add the 200g leftover shredded chicken (about 120g Aaron, 80g Chelsea) and the chickpeas. Dress with the olive oil and a squeeze of lemon.","A slice of bread on the side."]}
+DAYS[2]["dinner"] = _lamb
+DAYS[3]["lunch"] = _tuna_salad
+DAYS[3]["dinner"] = _bolog
+DAYS[4]["lunch"] = {"name":"Leftover bolognese","same_as":"Wed dinner"}
+_curry["batch"] = "Double batch: about 750g chicken breast, 2 tins chickpeas, 2 tins tomatoes. Tomorrow's lunch is the same portion again."
+DAYS[4]["dinner"] = _curry
+DAYS[5]["lunch"] = {"name":"Leftover curry","same_as":"Thu dinner"}
+
 def resolve(meal, days, week=1):
     if "same_as" in meal:
         d, slot = meal["same_as"].split()
