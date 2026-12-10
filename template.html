@@ -71,11 +71,12 @@ details[open] summary::before{content:"\25BE  "}
 .batch b{color:var(--warn)}
 .foot{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6}
 .eaten .mname{opacity:.55;text-decoration:line-through}
+.dnote{font-size:13px;margin:6px 0 8px;padding:8px 10px;border-radius:8px;background:rgba(255,200,80,.15)}
 </style>
 </head>
 <body>
 <header>
-  <h1>Food plan: 29 Nov to 12 Dec</h1>
+  <h1>Food plan: 11 Dec to 7 Jan</h1>
   <div class="days" id="days"></div>
   <div class="who" id="who">
     <button data-w="both" class="on">Both</button>
@@ -119,6 +120,8 @@ function bar(label, val, target, unit, ceiling, noFlag){
 }
 
 function renderTotals(d){
+  const note = d.note ? `<p class="dnote">${esc(d.note)}</p>` : "";
+  if (d.cheat) return `<section class="totals"><h2>${esc(d.day)} ${esc(d.date)}: cheat day</h2><p class="dnote">Christmas Day. No numbers and nothing to log. Breakfast as normal, then enjoy dinner. Back on plan on Boxing Day.</p></section>`;
   const rows = people().map(p => {
     const t = d.totals[p], g = DATA.targets[p];
     return `<div class="trow"><div class="tname ${p}">${NAMES[p]}</div><div class="bars">
@@ -126,15 +129,15 @@ function renderTotals(d){
       ${bar("Fat", t.f, g.f, "g")}${bar("Fibre", t.fib, g.fib, "g", false, true)}${bar("Sodium", t.na, g.na, "mg", true)}
     </div></div>`;
   }).join("");
-  return `<section class="totals"><h2>${esc(d.day)} ${esc(d.date)}: day totals</h2>${rows}</section>`;
+  return `<section class="totals"><h2>${esc(d.day)} ${esc(d.date)}: day totals</h2>${note}${rows}</section>`;
 }
 
 function renderMeal(d, m, mi){
   const ps = people().filter(p => m[p].items.length);
-  if (!ps.length) return "";
-  const allEaten = ps.every(p => eaten[`${d.day}-${mi}-${p}`]);
+  if (!ps.length && !m.note) return "";
+  const allEaten = ps.length && ps.every(p => eaten[`${d.iso}-${mi}-${p}`]);
   const blocks = ps.map(p => {
-    const x = m[p], k = `${d.day}-${mi}-${p}`, mac = x.macros;
+    const x = m[p], k = `${d.iso}-${mi}-${p}`, mac = x.macros;
     return `<div class="person ${p}">
       <div class="ptop"><span class="pname">${NAMES[p]}</span>
         <label class="eat"><input type="checkbox" data-k="${k}" ${eaten[k]?"checked":""}>Eaten</label></div>
@@ -145,7 +148,7 @@ function renderMeal(d, m, mi){
   const recipe = (m.steps && m.steps.length) || m.batch ? `<details><summary>Recipe</summary><div class="recipe">${m.batch?`<div class="batch"><b>Cook for the household:</b> ${esc(m.batch)}</div>`:""}<ol>${m.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div></details>` : "";
   return `<article class="meal ${allEaten?"eaten":""}">
     <div class="mhead"><div class="time">${m.time}</div><div class="mtitle"><div class="slot">${esc(m.slot)}</div><div class="mname">${esc(m.name)}</div></div></div>
-    <div class="people">${blocks}</div>${recipe}</article>`;
+    ${m.note?`<p class="dnote">${esc(m.note)}</p>`:""}<div class="people">${blocks}</div>${recipe}</article>`;
 }
 
 function render(){
