@@ -129,7 +129,7 @@ function bar(label, val, target, unit, ceiling, noFlag){
 
 function renderTotals(d){
   const note = d.note ? `<p class="dnote">${esc(d.note)}</p>` : "";
-  if (d.cheat) return `<section class="totals"><h2>${esc(d.day)} ${esc(d.date)}: cheat day</h2><p class="dnote">Christmas Day. No numbers and nothing to log. Breakfast as normal, then enjoy dinner. Back on plan on Boxing Day.</p></section>`;
+  if (d.cheat) return `<section class="totals"><h2>${esc(d.day)} ${esc(d.date)}: maintenance day</h2><p class="dnote">${esc(d.offplan||"No numbers and nothing to log today.")}</p></section>`;
   const rows = people().map(p => {
     const t = d.totals[p], g = DATA.targets[p];
     return `<div class="trow"><div class="tname ${p}">${NAMES[p]}</div><div class="bars">

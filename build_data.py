@@ -64,6 +64,7 @@ F = {
  "beef_roast": (175, 30.0, 0, 6.0, 0, 55),
  "lamb_roast": (235, 26.0, 0, 14.5, 0, 70),
  "sprouts": (42, 3.4, 4, 0.3, 4.1, 10),
+ "tomato_fresh": (18, 0.9, 3.9, 0.2, 1.2, 5),
  "potato": (77, 2.0, 17, 0.1, 1.8, 6),
  "pitta": (255, 9.0, 50, 1.2, 3.5, 400),
  "orzo": (355, 12.0, 72, 1.5, 3.0, 5),
@@ -83,7 +84,7 @@ NAMES = {
  "chicken_breast":"Chicken breast (raw)","savoy":"Savoy cabbage","beansprouts":"Beansprouts",
  "soy_rs":"Reduced-salt soy sauce","kidney":"Kidney beans (drained)","black_beans":"Black beans (drained)",
  "butter_beans":"Butter beans (drained)","baking_potato":"Baking potato","mushrooms":"Mushrooms",
- "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit","peppers":"Peppers","broccoli":"Tenderstem broccoli","mozzarella_light":"Light mozzarella","panko":"Panko breadcrumbs (egg-free)","potato_mash":"Potatoes, for mash","rice_cakes":"Unsalted rice cakes (about 5)","beef_roast":"Roast beef (cooked, lean)","lamb_roast":"Roast lamb shoulder (cooked, fat trimmed)","sprouts":"Brussels sprouts","pitta":"Wholemeal pitta","potato":"Potatoes","orzo":"Orzo (dry)",
+ "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit","peppers":"Peppers","broccoli":"Tenderstem broccoli","mozzarella_light":"Light mozzarella","panko":"Panko breadcrumbs (egg-free)","potato_mash":"Potatoes, for mash","rice_cakes":"Unsalted rice cakes (about 5)","beef_roast":"Roast beef (cooked, lean)","lamb_roast":"Roast lamb shoulder (cooked, fat trimmed)","sprouts":"Brussels sprouts","pitta":"Wholemeal pitta","potato":"Potatoes","tomato_fresh":"Tomatoes (fresh)","orzo":"Orzo (dry)",
 }
 
 def macro(items):
@@ -96,7 +97,7 @@ def macro(items):
 
 # A = Aaron, C = Chelsea. Plan: Fri 11 Dec 2026 to Thu 7 Jan 2027 (payday to payday).
 # 10 Dec feedback: no snacks (except Aaron's post-gym wrap), Aaron's pint of milk spread
-# through the day, no chickpeas, Tuesday dinner is always a reheat, Christmas Day is a cheat day.
+# through the day, no chickpeas, Tuesday dinner is always a reheat, Christmas Day and the Prezzo Saturday are maintenance days.
 targets = {"A":{"kcal":2700,"p":185,"c":300,"f":80,"fib":30,"na":2400},
            "C":{"kcal":1500,"p":130,"c":170,"f":45,"fib":30,"na":2400}}
 
@@ -169,11 +170,11 @@ M["chicken_mash"] = {"name":"Chicken, mash, peas, carrots and gravy",
   "A":{"chicken_breast":190,"potato_mash":300,"milk":40,"peas":80,"carrot":80,"gravy":80,"oil":3},
   "C":{"chicken_breast":150,"potato_mash":200,"milk":30,"peas":80,"carrot":80,"gravy":60,"oil":3},
   "steps":["Peel and chunk the potatoes and boil for 20 min. Mash with the warm milk and black pepper.","Season the chicken with garlic and herbs and pan fry in 1 tsp oil, 6–7 min a side, or bake at 200C for 22 min.","Boil the carrots and peas.","Gravy from a low-salt stock cube and cornflour."]}
-M["burrito"] = {"name":"Chicken burrito bowls",
-  "A":{"chicken_breast":190,"black_beans":70,"sweetcorn":50,"peppers":80,"red_onion":40,"rice_dry":75,"little_gem":40,"yoghurt":40,"oil":4},
-  "C":{"chicken_breast":150,"black_beans":60,"sweetcorn":50,"peppers":80,"red_onion":40,"rice_dry":45,"little_gem":40,"yoghurt":40,"oil":4},
+M["burrito"] = {"name":"Chicken burrito bowls with pico de gallo",
+  "A":{"chicken_breast":190,"black_beans":70,"sweetcorn":50,"peppers":80,"red_onion":50,"tomato_fresh":100,"rice_dry":75,"little_gem":40,"yoghurt":40,"oil":4},
+  "C":{"chicken_breast":150,"black_beans":60,"sweetcorn":50,"peppers":80,"red_onion":50,"tomato_fresh":100,"rice_dry":45,"little_gem":40,"yoghurt":40,"oil":4},
   "batch":"Double batch: about 1kg chicken breast, 2 tins of black beans. Saturday's lunch is the same bowl again.",
-  "steps":["Slice the chicken, peppers and onion. Toss with 1 tbsp oil, smoked paprika, cumin and garlic (no salt).","Tray bake at 220C for 20 min.","Warm the black beans and sweetcorn together.","Build the bowls: rice, beans and corn, chicken and peppers, shredded lettuce, and a spoon of yoghurt as soured cream."]}
+  "steps":["Slice the chicken, peppers and onion. Toss with 1 tbsp oil, smoked paprika, cumin and garlic (no salt).","Tray bake at 220C for 20 min.","Warm the black beans and sweetcorn together.","Pico de gallo while it cooks: finely dice 4 tomatoes (seeds scooped out so it isn't watery), half a red onion and a handful of coriander. Add the juice of a lime and black pepper (no salt). A little chopped jalapeño if you like heat. Make half fresh again for Saturday's leftovers.","Build the bowls: rice, beans and corn, chicken and peppers, shredded lettuce, pico de gallo, and a spoon of yoghurt as soured cream."]}
 M["pesto"] = {"name":"Chicken pesto pasta with peas and spinach",
   "A":{"chicken_breast":200,"fusilli_ww":90,"pesto":15,"peas":80,"spinach":40},
   "C":{"chicken_breast":150,"fusilli_ww":55,"pesto":12,"peas":80,"spinach":40},
@@ -199,7 +200,7 @@ M["shep"] = {"name":"Pork cottage pie with peas",
   "A":{"pork_mince":150,"mushrooms":60,"carrot":80,"red_onion":40,"tomatoes":60,"gravy":60,"potato_mash":300,"milk":30,"peas":80},
   "C":{"pork_mince":120,"mushrooms":60,"carrot":80,"red_onion":40,"tomatoes":60,"gravy":60,"potato_mash":200,"milk":20,"peas":80},
   "steps":["Brown 500g pork mince with the onion, diced carrot and chopped mushrooms, drain the fat.","Add a tin of tomatoes, a low-salt stock cube, 200ml water and thyme. Simmer 20 min.","Boil and mash the potatoes with a splash of milk and pepper.","Mince in a dish, mash on top, 200C for 25 min until golden.","Peas on the side."]}
-M["xmas"] = {"name":"Christmas dinner: roast beef, roast lamb, three courses","A":{},"C":{},"note":"Cheat day. No numbers, nothing to log. Enjoy it, and back on plan on Boxing Day.",
+M["xmas"] = {"name":"Christmas dinner: roast beef, roast lamb, three courses","A":{},"C":{},"note":"Maintenance day. No numbers, nothing to log. Enjoy it, and back on plan on Boxing Day.",
   "batch":"About a 1.2kg beef topping joint and a 1.5kg lamb shoulder (or half leg) feeds the three of you with plenty left for Boxing Day.",
   "steps":["Lamb first: rub with garlic, rosemary and pepper, cover with foil and cook at 160C for 3.5–4 hours. Put it in about 4.5 hours before you want to eat.","Beef: out of the fridge 30 min before. 1 hour before eating, lamb out to rest under foil. Turn the oven to 220C and brown the beef for 20 min, then 180C for 20 min per 500g (medium).","While the beef roasts: potatoes and parsnips in, plus sprouts for the last 25 min.","Rest the beef 20 min. That's when the veg on the hob and the gravy get done.","Starter and pudding are your pick: make one of them egg-free shop-bought to save oven space."]}
 M["boxing_sand"] = {"name":"Cold beef and lamb sandwiches",
@@ -236,12 +237,13 @@ def salad_wrap(name, meat, a_g, c_g, extra):
 M["pork_wrap"] = salad_wrap("Pulled pork salad wrap","pork_roast",150,130,"Pull Sunday's leftover pork into shreds, cold or warmed in a pan.")
 M["chick_wrap"] = salad_wrap("Roast chicken salad wrap","chicken_roast",150,130,"Shred the last of Sunday's chicken.")
 M["beef_wrap"] = salad_wrap("Christmas beef salad wrap","beef_roast",140,120,"Slice the leftover Christmas beef thin.")
+M["breast_wrap"] = salad_wrap("Chicken salad wrap","chicken_breast",150,130,"Slice the 2 chicken breasts cooked last night.")
 M["beef_rice"] = {"name":"Cold Christmas beef with rice, peas and sweetcorn",
   "A":{"beef_roast":160,"rice_dry":80,"peas":80,"sweetcorn":60},"C":{"beef_roast":120,"rice_dry":50,"peas":80,"sweetcorn":50},
   "steps":["Boil a bag of rice.","Microwave the peas and sweetcorn.","Slice the cold beef thin, or warm it in a splash of gravy."]}
 M["breast_rice"] = {"name":"Chicken, rice, peas and sweetcorn",
   "A":{"chicken_breast":170,"rice_dry":80,"peas":80,"sweetcorn":60},"C":{"chicken_breast":140,"rice_dry":50,"peas":80,"sweetcorn":50},
-  "steps":["The two chicken breasts cooked extra with last night's dinner, sliced cold or warmed.","Boil a bag of rice.","Microwave the peas and sweetcorn."]}
+  "steps":["The two chicken breasts cooked extra with last night's dinner, sliced cold or warmed. (Mon 14 Dec: cook 2 fresh breasts now, 6-7 min a side in a pan.)","Boil a bag of rice.","Microwave the peas and sweetcorn."]}
 M["stirfry"]["batch"] = "Cook 2 extra chicken breasts (about 400g) in the pan first and set them aside for Thursday's lunch."
 M["parmesan"]["batch"] = "Bake 2 extra plain chicken breasts (about 400g) on the same tray for Thursday's lunch."
 
@@ -278,8 +280,16 @@ for i in range(28):
     DAYS.append(dict(tpl, day=dn, date=f"{dt.day} {dt.strftime('%b')}", iso=dt.isoformat(), week=wk))
 
 def at(iso): return next(d for d in DAYS if d["iso"]==iso)
+M["prezzo"] = {"name":"Lunch out at Prezzo","A":{},"C":{},"note":"Maintenance day: eat what you fancy, no logging. A grilled chicken or pasta main keeps it sensible."}
+M["simple_tea"] = {"name":"Simple tea: beans on toast with cheese (or a jacket if you're hungry)",
+  "A":{"bread":80,"beans":200,"cheddar":20},"C":{"bread":40,"beans":200,"cheddar":15},
+  "steps":["Light after the meal out. Warm the beans, toast the bread, grate the cheese over. Skip it if you're still full."]}
+x = at("2026-12-19"); x.update(offplan="Meal out at Prezzo. Maintenance day: no numbers to hit, nothing to log. Simple tea in the evening, then back on plan tomorrow.", lunch=M["prezzo"], dinner=M["simple_tea"])
+x = at("2026-12-20"); x.update(lunch=None, note="Out at lunchtime, so no lunch on the plan. Dinner and Aaron's pudding are a bit bigger to make up.")
+x = at("2026-12-14"); x.update(lunch=M["breast_rice"], wrap_meat=None, note="No pork left from Sunday (you had salmon), so today's lunch is chicken breast. Pan-fry 2 extra breasts (about 400g) while the bolognese simmers tonight: they're Tuesday's lunch wraps.")
+x = at("2026-12-15"); x.update(lunch=M["breast_wrap"])
 x = at("2026-12-24"); x["note"] = "Christmas Eve. Get the lamb out of the freezer into the fridge this morning if it's frozen (beef too)."
-x = at("2026-12-25"); x.update(cheat=True, breakfast=WEEKDAY_BFAST, lunch=None, dinner=M["xmas"])
+x = at("2026-12-25"); x.update(cheat=True, offplan="Christmas Day. Maintenance day: no numbers and nothing to log. Breakfast as normal, then enjoy dinner. Back on plan on Boxing Day.", breakfast=WEEKDAY_BFAST, lunch=None, dinner=M["xmas"])
 x = at("2026-12-26"); x.update(breakfast=WEEKDAY_BFAST, lunch=M["boxing_sand"], dinner=M["boxing_dinner"])
 x = at("2026-12-27"); x.update(dinner=M["kebab"])
 x = at("2026-12-28"); x.update(lunch=M["beef_rice"], wrap_meat="beef_roast")
@@ -313,21 +323,28 @@ for d in DAYS:
     meals.append(["Breakfast", {k:(dict(v) if isinstance(v,dict) else v) for k,v in b.items()}])
     meals.append(["Drinks", MILK])
     if d.get("lunch"): meals.append(["Lunch", {k:(dict(v) if isinstance(v,dict) else v) for k,v in resolve(d["lunch"]).items()}])
-    if d["day"] not in ("Sat","Sun") and not d.get("cheat") and d["iso"]!="2027-01-01":
+    if d["day"] not in ("Sat","Sun") and not (d.get("cheat") or d.get("offplan")) and d["iso"]!="2027-01-01":
         wm = d.get("wrap_meat") or "nandos"
         w = dict(WRAP); w["A"] = {"wrap":62, wm:100, "spinach":20, "cucumber":30}
         w["name"] = "Post-gym wrap (Aaron), " + {"pork_roast":"Sunday's pork","chicken_roast":"Sunday's chicken","beef_roast":"Christmas beef"}.get(wm,"Nando's chicken")
         if wm=="nandos": w["steps"] = ["Nando's chicken from church. If it runs out, use a tin of tuna or a chicken breast cooked with dinner."]
         meals.append(["Post-gym", w])
     meals.append(["Dinner", {k:(dict(v) if isinstance(v,dict) else v) for k,v in resolve(d["dinner"]).items()}])
-    if not d.get("cheat"):
+    if not (d.get("cheat") or d.get("offplan")):
         for who in "AC": tune(meals, who, targets[who]["kcal"])
-    if not d.get("cheat"):
-        gap = targets["A"]["kcal"] - sum(macro(m.get("A",{}))["kcal"] for _, m in meals if m)
-        if gap > 150:
-            gr = max(15, min(70, int(round((gap-110)/4.4/5)*5)))
-            meals.append(["Pudding", {"name":"Pudding (Aaron): yoghurt and granola","A":{"yoghurt":200,"granola":gr},"C":{},
-              "steps":["Part of dinner, not a snack: it's on the days without a post-gym wrap or where dinner is lighter. Chelsea skips it."]}])
+    if not (d.get("cheat") or d.get("offplan")):
+        pud = {"A":{},"C":{}}
+        for w, yog in (("A",200),("C",150)):
+            gap = targets[w]["kcal"] - sum(macro(m.get(w,{}))["kcal"] for _, m in meals if m)
+            if gap > 150:
+                gr = max(15, min(70, int(round((gap-yog*0.55)/4.4/5)*5)))
+                pud[w] = {"yoghurt":yog,"granola":gr}
+                if gap > 450: pud[w]["banana"] = 120
+                if w == "A" and gap > 650: pud[w]["pb"] = 20; pud[w]["yoghurt"] = 300
+        if pud["A"] or pud["C"]:
+            who_ = "Aaron and Chelsea" if pud["A"] and pud["C"] else ("Aaron" if pud["A"] else "Chelsea")
+            meals.append(["Pudding", {"name":f"Pudding ({who_}): yoghurt and granola","A":pud["A"],"C":pud["C"],
+              "steps":["Part of dinner, not a snack: it's on days where the meals come in light."]}])
     times = {"Pudding":"19:30","Breakfast":"07:00","Drinks":"All day","Lunch":"11:30","Post-gym":"15:50","Dinner":"19:00"}
     dm = []; tot = {w:{k:0 for k in targets["A"]} for w in "AC"}
     for slot, m in meals:
@@ -337,7 +354,7 @@ for d in DAYS:
             e[who] = {"items":[{"name":NAMES[k],"g":g,"unit":"ml" if k=="milk" else "g"} for k,g in items.items()],"macros":macro(items)}
             for k in tot[who]: tot[who][k] += e[who]["macros"][k]
         dm.append(e)
-    out.append({"day":d["day"],"date":d["date"],"iso":d["iso"],"week":d["week"],"meals":dm,"totals":tot,"cheat":bool(d.get("cheat")),"note":d.get("note")})
+    out.append({"day":d["day"],"date":d["date"],"iso":d["iso"],"week":d["week"],"meals":dm,"totals":tot,"cheat":bool(d.get("cheat") or d.get("offplan")),"offplan":d.get("offplan"),"note":d.get("note")})
 
 for d in out:
     a, c = d["totals"]["A"], d["totals"]["C"]
@@ -373,6 +390,7 @@ PACKS = {
  "panko":("Panko breadcrumbs (check egg-free)",150,1.10,"Tins and dry"),
  "pesto":("Green pesto 190g",190,1.20,"Tins and dry"),
  "potato":("Potatoes 2.5kg",2500,1.85,"Fruit and veg"),
+ "tomato_fresh":("Salad tomatoes x6",500,0.95,"Fruit and veg"),
  "banana":("Bananas x5",600,0.85,"Fruit and veg"),
  "apple":("Apples x6",900,1.40,"Fruit and veg"),
  "mushrooms":("Mushrooms 300g",300,0.90,"Fruit and veg"),
@@ -440,6 +458,9 @@ for a, b, day, label in WEEKS:
         have[k] = left + n*pg - g
         if n: items.append({"aisle":aisle,"name":name,"n":n,"price":round(n*pr,2)})
     if "chicken" in roasts: items.append({"aisle":"Meat","name":"Medium whole chicken 1.6kg (for Sunday's roast)","n":2,"price":11.00})
+    if any(m["name"].startswith("Chicken burrito bowls") for d in out if a <= d["iso"] <= b for m in d["meals"]):
+        items.append({"aisle":"Fruit and veg","name":"Limes (for the pico de gallo)","n":2,"price":0.60})
+        items.append({"aisle":"Fruit and veg","name":"Fresh coriander","n":1,"price":0.70})
     if "pork" in roasts: items.append({"aisle":"Meat","name":"Pork shoulder joint about 2kg (for Sunday's roast)","n":1,"price":8.70})
     notes = []
     if a == "2026-12-21":
