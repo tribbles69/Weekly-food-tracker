@@ -72,6 +72,13 @@ details[open] summary::before{content:"\25BE  "}
 .foot{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6}
 .eaten .mname{opacity:.55;text-decoration:line-through}
 .dnote{font-size:13px;margin:6px 0 8px;padding:8px 10px;border-radius:8px;background:rgba(255,200,80,.15)}
+.aisle{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 6px}
+.sitem{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid rgba(128,128,128,.2);font-size:15px}
+.sitem input{width:22px;height:22px;flex:none}
+.sitem .sn{flex:1}.sitem .sq{color:var(--muted);min-width:28px;text-align:right}.sitem .sp{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.sitem.got .sn,.sitem.got .sq,.sitem.got .sp{opacity:.45;text-decoration:line-through}
+.stot{margin:4px 0 8px}.shoptabs{margin-bottom:10px}
+.clr{margin-left:6px;font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid rgba(128,128,128,.4);background:none;color:inherit}
 </style>
 </head>
 <body>
@@ -82,6 +89,7 @@ details[open] summary::before{content:"\25BE  "}
     <button data-w="both" class="on">Both</button>
     <button data-w="A">Aaron</button>
     <button data-w="C">Chelsea</button>
+    <button data-w="shop">🛒 Shopping</button>
   </div>
 </header>
 <main id="main"></main>
@@ -151,7 +159,39 @@ function renderMeal(d, m, mi){
     ${m.note?`<p class="dnote">${esc(m.note)}</p>`:""}<div class="people">${blocks}</div>${recipe}</article>`;
 }
 
+let shopIdx = store.get("wft-shopwk", null);
+if (shopIdx === null || shopIdx >= (DATA.shopping||[]).length) {
+  const s = DATA.shopping || []; let i;
+  i = s.findIndex((w,j) => { const nx = s[j+1]; return !nx || todayIso < nx.id; });
+  shopIdx = Math.max(0, i);
+}
+let ticked = store.get("wft-shop", {});
+function renderShop(){
+  const s = DATA.shopping, w = s[shopIdx];
+  const tabs = s.map((x,i) => `<button class="day ${i===shopIdx?"on":""}" data-s="${i}"><b>Shop</b>${esc(x.shop)}</button>`).join("");
+  let aisle = "", got = 0, html = "";
+  w.items.forEach((it, i) => {
+    const k = `${w.id}-${it.name}`, on = !!ticked[k];
+    if (on) got += it.price;
+    if (it.aisle !== aisle) { aisle = it.aisle; html += `<h3 class="aisle">${esc(aisle)}</h3>`; }
+    html += `<label class="sitem ${on?"got":""}"><input type="checkbox" data-k="${esc(k)}" ${on?"checked":""}><span class="sn">${esc(it.name)}</span><span class="sq">x${it.n}</span><span class="sp">£${it.price.toFixed(2)}</span></label>`;
+  });
+  const notes = w.notes.map(n => `<p class="dnote">${esc(n)}</p>`).join("");
+  return `<div class="days shoptabs">${tabs}</div><section class="totals"><h2>${esc(w.label)}</h2><p class="stot">About <b>£${w.total.toFixed(2)}</b> at Sainsbury's prices · ticked £${got.toFixed(2)}</p>${notes}</section><div class="slist">${html}</div>
+  <p class="foot">Prices checked 11 Dec 2026 on the main items; the rest are estimates. Lists allow for MJ at breakfast, dinner and weekend lunches. Tins and packets carry over between weeks, so later lists only top them up. <button class="clr" id="clr">Untick this week</button></p>`;
+}
 function render(){
+  if (who === "shop") {
+    document.getElementById("days").style.display = "none";
+    document.querySelectorAll("#who button").forEach(b => b.classList.toggle("on", b.dataset.w === who));
+    const main = document.getElementById("main");
+    main.innerHTML = renderShop();
+    main.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { shopIdx = +b.dataset.s; store.set("wft-shopwk", shopIdx); render(); });
+    main.querySelectorAll(".sitem input").forEach(cb => cb.onchange = () => { ticked[cb.dataset.k] = cb.checked; store.set("wft-shop", ticked); render(); });
+    const c = document.getElementById("clr"); if (c) c.onclick = () => { const w = DATA.shopping[shopIdx]; Object.keys(ticked).forEach(k => { if (k.startsWith(w.id+"-")) delete ticked[k]; }); store.set("wft-shop", ticked); render(); };
+    return;
+  }
+  document.getElementById("days").style.display = "";
   renderDays();
   document.querySelectorAll("#who button").forEach(b => b.classList.toggle("on", b.dataset.w === who));
   const d = DATA.days[dayIdx];

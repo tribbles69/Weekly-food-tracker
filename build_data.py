@@ -343,4 +343,115 @@ for d in out:
     a, c = d["totals"]["A"], d["totals"]["C"]
     print(d["day"], d["date"], "A", a["kcal"], a["p"], a["f"], a["na"], "| C", c["kcal"], c["p"], c["f"], c["na"])
 
-json.dump({"targets":targets,"days":out}, open("data.json","w"), indent=1)
+
+# ---------- Weekly Sainsbury's shopping lists (Mon to Sun, prices checked 11 Dec 2026) ----------
+import math
+REV = {v:k for k,v in NAMES.items()}
+# key: (product, pack size in g/ml, price, aisle)
+PACKS = {
+ "chicken_breast":("Chicken breast fillets 2kg",2000,12.29,"Meat"),
+ "pork_mince":("5% fat pork mince 500g",500,2.49,"Meat"),
+ "tuna":("Tuna in spring water 4x145g",408,2.49,"Tins and dry"),
+ "yoghurt":("Fat-free Greek-style yoghurt 1kg",1000,1.90,"Fridge"),
+ "milk":("Semi-skimmed milk 6 pints",3408,2.40,"Fridge"),
+ "cheddar":("Mature cheddar 400g",400,3.00,"Fridge"),
+ "mozzarella_light":("Light mozzarella 125g",125,0.75,"Fridge"),
+ "granola":("Simply Granola 1kg",1000,2.65,"Tins and dry"),
+ "pb":("Peanut butter 340g",340,1.95,"Tins and dry"),
+ "berries":("Frozen mixed fruit 750g",750,2.50,"Frozen"),
+ "peas":("Frozen peas 900g",900,1.35,"Frozen"),
+ "sweetcorn":("Frozen sweetcorn 1kg",1000,1.30,"Frozen"),
+ "bread":("Wholemeal bread 800g",800,0.85,"Bakery"),
+ "wrap":("Tortilla wraps x8",496,1.20,"Bakery"),
+ "beans":("Reduced-salt baked beans 4-pack",1660,2.00,"Tins and dry"),
+ "black_beans":("Black beans tin",240,0.65,"Tins and dry"),
+ "butter_beans":("Butter beans tin",240,0.65,"Tins and dry"),
+ "tomatoes":("Chopped tomatoes 4-pack",1600,1.80,"Tins and dry"),
+ "tin_pot":("Tinned new potatoes 300g",180,0.40,"Tins and dry"),
+ "rice_dry":("Long grain rice 1kg",1000,1.10,"Tins and dry"),
+ "fusilli_ww":("Wholewheat fusilli 500g",500,0.75,"Tins and dry"),
+ "panko":("Panko breadcrumbs (check egg-free)",150,1.10,"Tins and dry"),
+ "pesto":("Green pesto 190g",190,1.20,"Tins and dry"),
+ "potato":("Potatoes 2.5kg",2500,1.85,"Fruit and veg"),
+ "banana":("Bananas x5",600,0.85,"Fruit and veg"),
+ "apple":("Apples x6",900,1.40,"Fruit and veg"),
+ "mushrooms":("Mushrooms 300g",300,0.90,"Fruit and veg"),
+ "red_onion":("Red onions x3",450,0.85,"Fruit and veg"),
+ "peppers":("Peppers x3",450,1.40,"Fruit and veg"),
+ "cucumber":("Cucumber",350,0.75,"Fruit and veg"),
+ "little_gem":("Little gem x2",200,0.85,"Fruit and veg"),
+ "rocket":("Rocket 60g",60,0.85,"Fruit and veg"),
+ "spinach":("Spinach 240g",240,1.10,"Fruit and veg"),
+ "savoy":("Savoy cabbage",700,0.85,"Fruit and veg"),
+ "beansprouts":("Beansprouts 300g",300,0.80,"Fruit and veg"),
+ "green_beans":("Green beans 220g",220,0.95,"Fruit and veg"),
+ "broccoli":("Broccoli",350,0.65,"Fruit and veg"),
+ "carrot":("Carrots 1kg",1000,0.75,"Fruit and veg"),
+ "parsnip":("Parsnips 500g",500,0.74,"Fruit and veg"),
+ "swede":("Swede",800,0.62,"Fruit and veg"),
+ "red_cabbage":("Red cabbage",900,0.95,"Fruit and veg"),
+ "squash":("Butternut squash",1000,1.10,"Fruit and veg"),
+ "sprouts":("Sprouts 500g",500,1.00,"Fruit and veg"),
+}
+MERGE = {"baking_potato":"potato","potato_mash":"potato"}
+SHORT_LIFE = {"bread","little_gem","rocket","spinach","beansprouts","mushrooms","cucumber","green_beans","broccoli","banana","milk"}
+SKIP = {"oil","olive_oil","soy_rs","gravy","chicken_roast","pork_roast","beef_roast","lamb_roast","nandos"}
+XMAS_VEG = ["Carrots 1kg","Parsnips 500g","Swede","White potatoes 2kg","Sprouts 500g","Red cabbage"]
+WEEKS = [("2026-12-14","2026-12-20","Mon 14 Dec","Week of Mon 14 Dec"),
+         ("2026-12-21","2026-12-27","Mon 21 Dec","Week of Mon 21 Dec (Christmas)"),
+         ("2026-12-28","2027-01-03","Mon 28 Dec","Week of Mon 28 Dec"),
+         ("2027-01-04","2027-01-07","Mon 4 Jan","Mon 4 to Thu 7 Jan (payday Fri 8)")]
+have = {}
+SHOP = []
+for a, b, day, label in WEEKS:
+    need = {}
+    roasts = []
+    for d in out:
+        if not (a <= d["iso"] <= b): continue
+        for m in d["meals"]:
+            if m["name"].startswith("Roast chicken dinner"): roasts.append("chicken")
+            if m["name"].startswith("Roast pork dinner"): roasts.append("pork")
+            mj = m["slot"] in ("Breakfast","Dinner") or (m["slot"]=="Lunch" and d["day"] in ("Sat","Sun"))
+            for w in "AC":
+                for it in m[w]["items"]:
+                    k = REV[it["name"]]; k = MERGE.get(k,k)
+                    if k in SKIP: continue
+                    need[k] = need.get(k,0) + it["g"]*(1.6 if (w=="C" and mj and k!="milk") else 1)
+    items = []
+    xmas = (a == "2026-12-21")
+    DEAL = {"carrot":("Carrots 1kg",1000),"parsnip":("Parsnips 500g",500),"swede":("Swede",800),
+            "potato":("White potatoes 2kg",2000),"sprouts":("Sprouts 500g",500),"red_cabbage":("Red cabbage",900)}
+    if xmas:  # Christmas dinner veg on top of the plan: 3 people, roast potatoes, parsnips, sprouts, carrots
+        for k, g in {"potato":1500,"parsnip":600,"sprouts":600,"carrot":500,"red_cabbage":300}.items(): need[k] = need.get(k,0) + g
+    for k, g in need.items():
+        name, pg, pr, aisle = PACKS[k]
+        if xmas and k in DEAL:
+            name, pg = DEAL[k]; pr = 0.08; aisle = "Christmas veg (8p with Nectar, 18 to 24 Dec)"
+        if k == "chicken_breast":
+            left = have.get(k,0); rest = g*1.05 - left; n2 = max(0, int(rest//2000)); r = rest - n2*2000
+            n1 = 1 if 0 < r <= 1000 else 0
+            if r > 1000: n2 += 1
+            have[k] = left + n2*2000 + n1*1000 - g
+            if n2: items.append({"aisle":"Meat","name":"Chicken breast fillets 2kg","n":n2,"price":round(n2*12.29,2)})
+            if n1: items.append({"aisle":"Meat","name":"Chicken breast fillets 1kg","n":1,"price":6.69})
+            continue
+        left = 0 if k in SHORT_LIFE else have.get(k,0)
+        n = max(0, math.ceil((g*1.05 - left)/pg))
+        have[k] = left + n*pg - g
+        if n: items.append({"aisle":aisle,"name":name,"n":n,"price":round(n*pr,2)})
+    if "chicken" in roasts: items.append({"aisle":"Meat","name":"Medium whole chicken 1.6kg (for Sunday's roast)","n":2,"price":11.00})
+    if "pork" in roasts: items.append({"aisle":"Meat","name":"Pork shoulder joint about 2kg (for Sunday's roast)","n":1,"price":8.70})
+    notes = []
+    if a == "2026-12-21":
+        notes.append("The 8p Christmas veg needs your Nectar card scanned (18 to 24 Dec). It covers Christmas dinner and the rest of the week, so it's already included. The beef and lamb are already in, so no Christmas meat on here.")
+        notes.append("Starter and pudding for Christmas Day aren't on the list. Add them if you're buying them in.")
+    if a == "2026-12-14":
+        notes.append("The pork for Monday's and Tuesday's lunches comes from Sunday 13th's roast.")
+        notes.append("Chicken breast: the 640g pack is buy 2 for £8 with Nectar, which beats the 2kg pack if you only need a top-up.")
+    notes.append("The church Nando's covers Aaron's Tuesday to Friday wraps. If it runs short, add a 4-pack of tuna (£2.49).")
+    order = ["Meat","Fridge","Fruit and veg","Christmas veg (8p with Nectar, 18 to 24 Dec)","Bakery","Frozen","Tins and dry"]
+    items.sort(key=lambda x:(order.index(x["aisle"]), x["name"]))
+    SHOP.append({"id":a,"label":label,"shop":day,"items":items,"notes":notes,"total":round(sum(i["price"] for i in items),2)})
+for w in SHOP: print(w["label"], "£%.2f"%w["total"], len(w["items"]))
+
+json.dump({"targets":targets,"days":out,"shopping":SHOP}, open("data.json","w"), indent=1)
