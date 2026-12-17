@@ -296,6 +296,31 @@ x = at("2026-12-28"); x.update(lunch=M["beef_rice"], wrap_meat="beef_roast")
 x = at("2026-12-29"); x.update(lunch=M["beef_wrap"])
 x = at("2027-01-01"); x["note"] = "New Year's Day. Same as any Friday."
 
+# 17 Dec: reduced-salt baked beans added to tonight's dinner
+import copy
+M["chicken_mash_beans"] = copy.deepcopy(M["chicken_mash"])
+M["chicken_mash_beans"]["name"] = "Chicken, mash, peas, carrots, gravy and beans"
+M["chicken_mash_beans"]["A"]["beans"] = 200
+M["chicken_mash_beans"]["C"]["beans"] = 150
+M["chicken_mash_beans"]["steps"].insert(3, "Warm the reduced-salt baked beans in a small pan.")
+x = at("2026-12-17"); x.update(dinner=M["chicken_mash_beans"])
+
+# 18 Dec: pork mince instead of chicken (chicken-heavy week). Sat 19 lunch is Prezzo, so a single batch.
+M["burrito_pork"] = copy.deepcopy(M["burrito"])
+M["burrito_pork"]["name"] = "Pork mince burrito bowls with pico de gallo"
+for who, g in (("A",180),("C",140)):
+    M["burrito_pork"][who].pop("chicken_breast"); M["burrito_pork"][who]["pork_mince"] = g
+    M["burrito_pork"][who] = {"pork_mince":g, **M["burrito_pork"][who]}
+M["burrito_pork"]["batch"] = "Single batch: about 320g of 5% pork mince (freeze the rest of a 500g pack) and 1 tin of black beans. No leftovers needed, as Saturday lunch is Prezzo."
+M["burrito_pork"]["steps"] = [
+ "Soften the sliced peppers and half the red onion in 1 tbsp oil for 5 min.",
+ "Add the mince and brown it, breaking it up. Drain off any fat.",
+ "Stir in smoked paprika, cumin, a little chilli powder and garlic (no salt) for 1 min, then a splash of water and simmer for 5 min.",
+ "Warm the black beans and sweetcorn together.",
+ "Pico de gallo while it cooks: finely dice 2 tomatoes (seeds scooped out), the rest of the red onion and a handful of coriander. Add the juice of half a lime and black pepper (no salt).",
+ "Build the bowls: rice, beans and corn, the mince and peppers, shredded lettuce, pico de gallo, and a spoon of yoghurt as soured cream."]
+x = at("2026-12-18"); x.update(dinner=M["burrito_pork"])
+
 def resolve(meal):
     if meal and "same_as" in meal:
         m = dict(M[meal["same_as"]]); m["name"] = meal["name"]; m.pop("batch", None)
