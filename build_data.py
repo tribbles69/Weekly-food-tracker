@@ -341,7 +341,7 @@ M["burrito_pork"]["steps"] = [
 x = at("2026-12-18"); x.update(dinner=M["burrito_pork"])
 
 # ---------- 28 Dec to 10 Jan: budget fortnight, built round what's already in ----------
-# Shop is about £63 all in. Deload month, so no post-gym wrap. Chelsea can have eggs; Aaron and MJ can't.
+# Shop is about £68 all in. Deload month, so no post-gym wrap. Chelsea can have eggs; Aaron and MJ can't.
 B_BFAST = {"name":"Granola and yoghurt with fruit",
   "A":{"granola":80,"yoghurt":110,"banana":120},"C":{"granola":40,"yoghurt":85,"orange":120,"milk":100},
   "steps":["Yoghurt, fruit, then the granola. Weigh the granola.","Chelsea: an apple or a few berries work too once the oranges run out."]}
@@ -434,13 +434,13 @@ egg_pasta["steps"] = ["Aaron: boil the fusilli with the sweetcorn, drain, and st
 BUDGET = {
  "2026-12-28":(tuna_pasta,bolog,"Plain pasta with cheese, or a ham sandwich","Plain spaghetti, cheese, broccoli","Sainsbury's order today. Split the chicken breast into 500g bags and freeze it. Get the Nando's chicken out for tomorrow."),
  "2026-12-29":(bolog_jkt,nandos_t,"Cheese and ham sandwich, apple","Nuggets, wedges, sprouts","No food bank today. Salmon into the fridge tonight."),
- "2026-12-30":(nandos_r,salmon1,"Hoops on toast with cheese","Picky tea: ham, chorizo, cheese, berries, wrap","Whole chicken and Friday's Nando's into the fridge tonight."),
+ "2026-12-30":(nandos_r,salmon1,"Hoops on toast with cheese","Picky tea: ham, chorizo, cheese, strawberries and blueberries, wrap","Whole chicken and Friday's Nando's into the fridge tonight."),
  "2026-12-31":(egg_toast("Any spare toast is fair game."),salmon2,"Ham and cheese wrap, berries","Plain pasta, ham, garlic bread",None),
  "2027-01-01":(nandos_w,roast_ch,"Plain pasta, cheese, broccoli","Roast chicken, fries, sprouts","New Year's Day. Pork joints (two of them) and 400g of chicken breast into the fridge tonight."),
  "2027-01-02":(egg_toast("Nice easy weekend one."),bac_mush,"Hoops on toast","Plain pasta, plain chicken, cheese",None),
  "2027-01-03":(tuna_jkt,roast_pk,"Ham and cheese wrap, apple","Roast pork or ham, cabbage, sprouts","Two joints in the oven today. A bag of chicken breast into the fridge tonight."),
  "2027-01-04":(pork_rice2,pork_sf,"Cheese and ham sandwich (if she's not at school)","Chicken skewers and rice","Small top-up today: bananas, broccoli and berries. Chicken for tomorrow's traybake into the fridge."),
- "2027-01-05":(pork_sf_left,tray,"Noodles with leftover chicken (if she's not at school)","Picky tea: ham, chorizo, cheese, berries, wrap","Food bank until 12. Lunch is ready to reheat. Chicken for the tikka into the fridge tonight."),
+ "2027-01-05":(pork_sf_left,tray,"Noodles with leftover chicken (if she's not at school)","Picky tea: ham, chorizo, cheese, raspberries and blueberries, wrap","Food bank until 12. Lunch is ready to reheat. Chicken for the tikka into the fridge tonight."),
  "2027-01-06":(egg_pasta,tikka,None,"Plain chicken, rice, broccoli","Lamb into the fridge this morning."),
  "2027-01-07":({"name":"Leftover chicken tikka masala","same_as":"tikka2"},lamb,None,"Nuggets, fries, sprouts","Chicken for tomorrow's pasta into the fridge tonight."),
  "2027-01-08":(meal("Beans on toast with cheese",{"bread":120,"beans":240,"cheddar":40},{"bread":80,"beans":170,"cheddar":25},["Warm one tin of beans, toast the bread, grate the cheese over."]),bac_tom,None,"Plain pasta, garlic bread, chorizo","Last bag of chicken and the last pork joint into the fridge tonight."),
@@ -456,7 +456,7 @@ BUDGET_SHOP = [
  {"id":"2026-12-28","label":"Online order, Mon 28 Dec","shop":"Mon 28 Dec","items":[
   shop("Meat","Chicken breast fillets 2kg",1,12.29), shop("Meat","Ham",1,2.50), shop("Meat","Chorizo slices",1,1.75),
   shop("Fridge","Semi-skimmed milk 4 pints",4,7.00), shop("Fridge","Mature cheddar",2,4.90), shop("Fridge","Fat-free Greek-style yoghurt 1kg",3,5.70),
-  shop("Fruit and veg","Onions 1kg",1,1.00), shop("Fruit and veg","Garlic",1,0.30), shop("Fruit and veg","Carrots 1kg",1,0.75), shop("Fruit and veg","Peppers x3",1,1.40), shop("Fruit and veg","Bananas x5",2,1.70), shop("Fruit and veg","Broccoli",1,0.65), shop("Fruit and veg","Berries (MJ)",1,2.25),
+  shop("Fruit and veg","Onions 1kg",1,1.00), shop("Fruit and veg","Garlic",1,0.30), shop("Fruit and veg","Carrots 1kg",1,0.75), shop("Fruit and veg","Peppers x3",1,1.40), shop("Fruit and veg","Bananas x5",2,1.70), shop("Fruit and veg","Broccoli",1,0.65), shop("Fruit and veg","Fresh strawberries 250g (MJ)",1,2.85), shop("Fruit and veg","Fresh blueberries 150g (MJ)",1,2.20),
   shop("Bakery","Bread 800g",4,2.20), shop("Bakery","Tortilla wraps x8 (check egg-free)",2,2.40),
   shop("Frozen","Chicken breast nuggets 1kg (check egg-free)",1,3.67), shop("Frozen","French fries 900g",1,2.20), shop("Frozen","Garlic bread (check egg-free)",1,1.00),
   shop("Tins and dry","Tuna in spring water 4-pack",1,2.49), shop("Tins and dry","Baked beans",3,0.93), shop("Tins and dry","Gravy and stuffing (check egg-free)",1,2.00)],
@@ -466,7 +466,7 @@ BUDGET_SHOP = [
            "Everything else is already in: pasta, rice, potatoes, tinned tomatoes, granola, noodles, hoops, Babybel, sweetcorn, sprouts, cauliflower and the freezer meat. The plan uses about 8kg of potatoes, so grab a bag if you have less than that.",
            "The meals count on three pork joints of about 1.5kg each. If it's 1.5kg in total, add another 1kg of chicken breast (£7)."]},
  {"id":"2027-01-04","label":"Top-up, Mon 4 Jan","shop":"Mon 4 Jan","items":[
-  shop("Fruit and veg","Bananas x5",1,0.85), shop("Fruit and veg","Broccoli",1,0.65), shop("Fruit and veg","Berries (MJ)",1,2.25)],
+  shop("Fruit and veg","Bananas x5",1,0.85), shop("Fruit and veg","Broccoli",1,0.65), shop("Fruit and veg","Fresh raspberries 150g (MJ)",1,2.30), shop("Fruit and veg","Fresh blueberries 150g (MJ)",1,2.20)],
   "notes":["Just the fresh bits, from any shop. This has to last to Sun 10 Jan. Payday is Mon 11 Jan."]}]
 for w in BUDGET_SHOP: w["total"] = round(sum(i["price"] for i in w["items"]),2)
 
