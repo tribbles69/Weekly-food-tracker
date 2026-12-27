@@ -70,6 +70,21 @@ F = {
  "orzo": (355, 12.0, 72, 1.5, 3.0, 5),
 }
 
+F.update({
+ "salmon": (208, 20.0, 0, 14.0, 0, 50),
+ "beef_mince": (245, 17.5, 0, 19.5, 0, 70),
+ "bacon": (200, 17.0, 0.5, 14.5, 0, 1100),
+ "egg": (131, 12.6, 0.3, 9.0, 0, 140),
+ "spaghetti": (355, 12.5, 71, 1.6, 3.0, 5),
+ "coconut_milk": (170, 1.5, 3, 17, 0, 20),
+ "tikka_paste": (230, 3.5, 13, 17, 4.0, 1600),
+ "cauliflower": (30, 2.5, 3, 0.4, 2.0, 20),
+ "beans_saus": (105, 5.5, 12, 3.6, 3.5, 230),
+ "stuffing": (140, 4.0, 25, 2.5, 2.0, 450),
+ "orange": (47, 0.9, 9, 0.1, 2.0, 1),
+ "onion": (38, 1.0, 8, 0.1, 1.7, 4),
+})
+
 NAMES = {
  "bread":"Bread","yoghurt":"Fat-free Greek-style yoghurt","banana":"Banana","milk":"Semi-skimmed milk",
  "apple":"Apple","grapes":"Grapes","bagel":"Plain bagel","jam":"Jam","wrap":"Tortilla wrap",
@@ -87,6 +102,10 @@ NAMES = {
  "pesto":"Green pesto","light_yog_sauce":"Yoghurt (stirred in)","pb":"Pip & Nut peanut butter","granola":"Granola","berries":"Frozen mixed fruit","peppers":"Peppers","broccoli":"Tenderstem broccoli","mozzarella_light":"Light mozzarella","panko":"Panko breadcrumbs (egg-free)","potato_mash":"Potatoes, for mash","rice_cakes":"Unsalted rice cakes (about 5)","beef_roast":"Roast beef (cooked, lean)","lamb_roast":"Roast lamb shoulder (cooked, fat trimmed)","sprouts":"Brussels sprouts","pitta":"Wholemeal pitta","potato":"Potatoes","tomato_fresh":"Tomatoes (fresh)","orzo":"Orzo (dry)",
 }
 
+NAMES.update({"salmon":"Salmon (raw)","beef_mince":"20% beef mince (raw)","bacon":"Bacon (raw)","egg":"Eggs (2 medium)",
+ "spaghetti":"Spaghetti (dry)","coconut_milk":"Coconut milk","tikka_paste":"Tikka masala paste","cauliflower":"Cauliflower",
+ "beans_saus":"Beans and sausages","stuffing":"Stuffing (made up)","orange":"Orange","onion":"Onion"})
+
 def macro(items):
     t = [0]*6
     for k, g in items.items():
@@ -102,8 +121,8 @@ targets = {"A":{"kcal":2700,"p":185,"c":300,"f":80,"fib":30,"na":2400},
            "C":{"kcal":1500,"p":130,"c":170,"f":45,"fib":30,"na":2400}}
 
 # Carb items the tuner may scale to land each person on their kcal target
-CARBS = ["potato","rice_dry","fusilli_ww","orzo","tin_pot","baking_potato","potato_mash","sweet_potato","bread"]
-CAP = {"potato":400,"rice_dry":120,"fusilli_ww":125,"orzo":120,"tin_pot":400,"baking_potato":400,"potato_mash":400,"sweet_potato":250,"bread":120}
+CARBS = ["potato","rice_dry","fusilli_ww","orzo","tin_pot","baking_potato","potato_mash","sweet_potato","bread","spaghetti"]
+CAP = {"potato":400,"rice_dry":120,"fusilli_ww":125,"orzo":120,"tin_pot":400,"baking_potato":400,"potato_mash":400,"sweet_potato":250,"bread":120,"spaghetti":125}
 
 WEEKDAY_BFAST = {"name":"Yoghurt and granola with fruit",
   "A":{"yoghurt":250,"granola":70,"banana":120,"pb":15},
@@ -272,7 +291,7 @@ WEEK_B = {
 import datetime
 start = datetime.date(2026,12,11)
 DAYS = []
-for i in range(28):
+for i in range(31):
     dt = start + datetime.timedelta(days=i)
     wk = i//7 + 1
     dn = dt.strftime("%a")
@@ -321,6 +340,136 @@ M["burrito_pork"]["steps"] = [
  "Build the bowls: rice, beans and corn, the mince and peppers, shredded lettuce, pico de gallo, and a spoon of yoghurt as soured cream."]
 x = at("2026-12-18"); x.update(dinner=M["burrito_pork"])
 
+# ---------- 28 Dec to 10 Jan: budget fortnight, built round what's already in ----------
+# Shop is about £63 all in. Deload month, so no post-gym wrap. Chelsea can have eggs; Aaron and MJ can't.
+B_BFAST = {"name":"Granola and yoghurt with fruit",
+  "A":{"granola":80,"yoghurt":110,"banana":120},"C":{"granola":40,"yoghurt":85,"orange":120,"milk":100},
+  "steps":["Yoghurt, fruit, then the granola. Weigh the granola.","Chelsea: an apple or a few berries work too once the oranges run out."]}
+def meal(name, A, C, steps, batch=None):
+    return {"name":name,"A":A,"C":C,"steps":steps,"batch":batch}
+def egg_toast(extra):
+    return meal("Beans on toast with cheese (Chelsea: eggs on toast)",
+      {"bread":120,"beans":270,"cheddar":40},{"bread":60,"egg":100,"beans":140},
+      ["Warm one tin of beans and split it: about two thirds Aaron, one third Chelsea.","Aaron: beans on toast with the cheese grated over.","Chelsea: 2 eggs, scrambled or boiled, on toast with the rest of the beans. Use a separate pan and utensils, and wash up well: Aaron and MJ can't have egg.", extra])
+tuna_pasta = meal("Tuna and sweetcorn pasta",
+  {"tuna":110,"fusilli_ww":80,"sweetcorn":80,"yoghurt":30},{"tuna":94,"fusilli_ww":45,"sweetcorn":70,"yoghurt":30},
+  ["Boil the fusilli, adding the sweetcorn for the last 3 min.","Drain, cool a little, and stir in 2 drained tins of tuna, the yoghurt and black pepper."])
+tuna_jkt = meal("Jacket potato with tuna and sweetcorn",
+  {"baking_potato":300,"tuna":110,"sweetcorn":80,"cheddar":20},{"baking_potato":180,"tuna":94,"sweetcorn":70,"yoghurt":30},
+  ["Microwave the potatoes for 8–10 min.","Mix 2 drained tins of tuna with the sweetcorn and black pepper, and pile it on."])
+bolog = meal("Beef bolognese with spaghetti",
+  {"beef_mince":180,"tomatoes":200,"mushrooms":80,"onion":50,"carrot":50,"spaghetti":80},{"beef_mince":130,"tomatoes":180,"mushrooms":80,"onion":50,"carrot":50,"spaghetti":40},
+  ["Brown the mince in a dry pan and drain off the fat.","Add 2 chopped onions, the mushrooms, grated carrot and garlic for 5 min.","Add the tomatoes and dried herbs and simmer for 25 min.","Box up Tuesday's lunch before you serve."],
+  "All 600g of beef mince, 2 tins of tomatoes and half the mushrooms. A bit under half is Tuesday's lunch. Fry the rest of the mushrooms and freeze them for Saturday.")
+bolog_jkt = meal("Jacket potato with leftover bolognese",
+  {"baking_potato":300,"beef_mince":160,"tomatoes":180,"mushrooms":60,"onion":40},{"baking_potato":180,"beef_mince":130,"tomatoes":160,"mushrooms":60,"onion":40},
+  ["Microwave the potatoes for 8–10 min.","Reheat the bolognese until it's piping hot and spoon it over."])
+nandos_t = meal("Nando's chicken, wedges and sweetcorn",
+  {"nandos":200,"potato":350,"oil":5,"sweetcorn":100},{"nandos":160,"potato":200,"oil":4,"sweetcorn":80},
+  ["Get the Nando's chicken out of the freezer on Monday night.","Cut the potatoes into wedges, toss in the oil and paprika, and roast at 200C for 35 min.","Heat the chicken until it's piping hot. Microwave the sweetcorn.","Keep the rest of the chicken in the fridge for tomorrow's lunch. Leave the portion for Friday in the freezer."])
+nandos_r = meal("Nando's chicken with rice and sweetcorn",
+  {"nandos":150,"rice_dry":80,"sweetcorn":80},{"nandos":130,"rice_dry":50,"sweetcorn":70},
+  ["Boil a bag of rice.","Microwave the sweetcorn.","Have the chicken cold or warm it through until piping hot."])
+salmon1 = meal("Roast salmon, potatoes and sprouts",
+  {"salmon":230,"potato":300,"oil":3,"sprouts":120},{"salmon":170,"potato":170,"oil":3,"sprouts":120},
+  ["Move the salmon to the fridge on Tuesday night.","Roast the potatoes at 200C for 40 min, with the sprouts in for the last 25.","Bake the whole side of salmon for the last 18–20 min.","Serve half. Chill the other half as soon as it's cool for tomorrow."],
+  "Cook the whole side. Half is tomorrow's pasta.")
+salmon2 = meal("Salmon and pepper pasta",
+  {"salmon":230,"fusilli_ww":90,"peppers":100,"onion":50,"yoghurt":30},{"salmon":170,"fusilli_ww":45,"peppers":100,"onion":50,"yoghurt":30},
+  ["Boil the fusilli.","Fry the peppers and onion until soft.","Flake in yesterday's salmon and heat it through, then stir in the pasta, yoghurt and black pepper."])
+nandos_w = meal("Nando's chicken wraps",
+  {"wrap":124,"nandos":150,"savoy":60,"carrot":40,"yoghurt":30},{"wrap":62,"nandos":130,"savoy":60,"carrot":40,"yoghurt":30},
+  ["Shred the cabbage and carrot and mix with the yoghurt for a quick slaw.","Fill the wraps with slaw and chicken. Two wraps for Aaron, one for Chelsea."])
+roast_ch = meal("Roast whole chicken, potatoes, carrots and sprouts",
+  {"chicken_roast":180,"potato":350,"oil":5,"carrot":100,"sprouts":100,"gravy":80},{"chicken_roast":130,"potato":180,"oil":4,"carrot":100,"sprouts":100,"gravy":60},
+  ["Move the chicken to the fridge on Wednesday night so it's fully thawed.","Roast at 190C for about 1 hr 20 min, until the juices run clear.","Potatoes in for the last 50 min.","Boil the carrots and sprouts. Gravy from the juices, fat skimmed off."])
+bac_mush = meal("Chicken, bacon and mushroom pasta",
+  {"chicken_breast":200,"bacon":50,"mushrooms":80,"onion":50,"fusilli_ww":90,"cheddar":20},{"chicken_breast":130,"bacon":35,"mushrooms":80,"onion":50,"fusilli_ww":45,"cheddar":10},
+  ["Fry the bacon until crisp, then the sliced chicken until cooked through.","Add the onion and the mushrooms from the freezer.","Stir in the cooked pasta with a splash of its water, and the cheese."],
+  "About 400g of chicken breast. Cook MJ's piece plain first.")
+roast_pk = meal("Roast pork, potatoes, cabbage and sprouts",
+  {"pork_roast":210,"potato":300,"oil":5,"savoy":80,"sprouts":100,"stuffing":50,"gravy":80},{"pork_roast":150,"potato":150,"oil":4,"savoy":80,"sprouts":100,"stuffing":30,"gravy":60},
+  ["Move the pork to the fridge on Friday night.","220C for 30 min for the crackling, then 160C for about 2.5 hours until it pulls apart.","Potatoes in for the last 50 min.","Boil the cabbage and sprouts. Gravy from the juices, fat skimmed off.","Stuffing: check the packet is egg-free."],
+  "Roast two joints. The second covers Monday's lunch, Monday's stir fry and Tuesday's lunch.")
+pork_rice2 = meal("Leftover pork with rice, sweetcorn and carrot",
+  {"pork_roast":140,"rice_dry":80,"sweetcorn":80,"carrot":60},{"pork_roast":110,"rice_dry":45,"sweetcorn":70,"carrot":60},
+  ["Boil a bag of rice.","Slice the pork thin and have it cold, or heat it until piping hot."])
+pork_sf = meal("Pork stir fry on rice",
+  {"pork_roast":170,"savoy":100,"peppers":80,"carrot":60,"onion":50,"rice_dry":75,"oil":5},{"pork_roast":130,"savoy":100,"peppers":80,"carrot":60,"onion":50,"rice_dry":40,"oil":3},
+  ["Shred Sunday's pork and put tomorrow's half straight back in the fridge.","Stir fry a double lot of onion, carrot, peppers and cabbage with garlic for 5 min. Box half with half the rice and chill it within an hour.","Add tonight's pork to the pan until it's piping hot, and serve on rice."],
+  "Double batch of veg and rice: the other half is tomorrow's lunch, ready for when you're back from the food bank.")
+pork_sf_left = copy.deepcopy(pork_sf)
+pork_sf_left.update(name="Leftover pork stir fry", batch=None, steps=["Fry the boxed veg and rice with the cold pork until it's all piping hot. Doing it this way means the pork only gets reheated once."])
+tray = meal("Chicken breast and potato traybake",
+  {"chicken_breast":200,"potato":350,"carrot":80,"onion":60,"cauliflower":120,"oil":6},{"chicken_breast":150,"potato":180,"carrot":80,"onion":60,"cauliflower":120,"oil":4},
+  ["Potatoes, carrot and onion in a tray with the oil, garlic and paprika. 200C for 20 min.","Add the chicken and cauliflower for another 25 min, until the chicken is cooked through."])
+tikka = meal("Chicken tikka masala with cauliflower and rice",
+  {"chicken_breast":180,"tikka_paste":25,"tomatoes":130,"coconut_milk":70,"cauliflower":120,"onion":50,"rice_dry":75},{"chicken_breast":130,"tikka_paste":20,"tomatoes":120,"coconut_milk":50,"cauliflower":120,"onion":50,"rice_dry":40},
+  ["Cook MJ's piece of chicken plain first.","Fry the onion, then the paste for 1 min, then the diced chicken.","Add 2 tins of tomatoes and simmer for 20 min with the cauliflower. Stir in the coconut milk at the end.","Serve on rice. Aaron: stir in some lentils or chickpeas if you're hungry."],
+  "Double batch: about 600g of chicken. Half is tomorrow's lunch.")
+M["tikka2"] = tikka
+lamb = meal("Slow-cooked lamb with carrots, butter beans and potatoes",
+  {"lamb_roast":180,"butter_beans":130,"carrot":100,"onion":60,"tomatoes":120,"potato":300},{"lamb_roast":120,"butter_beans":100,"carrot":100,"onion":60,"tomatoes":100,"potato":130},
+  ["Move the lamb to the fridge on Wednesday morning.","Lamb, onion, carrots, garlic and a tin of tomatoes in a lidded dish at 150C for about 3.5 hours.","Add the drained butter beans for the last 30 min.","Pull the meat off the bone and trim the fat. Serve with boiled potatoes."])
+bac_tom = meal("Chicken, bacon and tomato pasta",
+  {"chicken_breast":190,"bacon":50,"tomatoes":200,"onion":50,"fusilli_ww":90},{"chicken_breast":140,"bacon":35,"tomatoes":180,"onion":50,"fusilli_ww":45},
+  ["Fry the bacon, then the chicken until cooked through, then the onion and garlic.","Add a tin of tomatoes, or one of the jars of pasta sauce, and simmer for 15 min.","Stir through the pasta."])
+wraps9 = meal("Chicken wraps with rice",
+  {"chicken_breast":190,"wrap":62,"peppers":80,"onion":50,"kidney":80,"sweetcorn":50,"rice_dry":60,"cheddar":15,"oil":3},{"chicken_breast":140,"wrap":62,"peppers":80,"onion":50,"sweetcorn":50,"rice_dry":20,"cheddar":10,"oil":3},
+  ["Fry the chicken, peppers and onion with cumin, paprika and garlic until the chicken is cooked through.","Warm the kidney beans for Aaron's.","Fill a wrap each, with the rice and sweetcorn on the side."])
+beans_s = meal("Beans and sausages on toast",
+  {"beans_saus":400,"bread":80},{"beans_saus":300,"bread":40},
+  ["Warm 2 tins, toast the bread, done. Check the tin's label for egg."])
+roast_pk2 = copy.deepcopy(roast_pk)
+roast_pk2["name"] = "Roast pork, potatoes, broccoli and sprouts"
+for w in "AC": roast_pk2[w] = {("broccoli" if k=="savoy" else k):g for k,g in roast_pk2[w].items()}
+roast_pk2["steps"] = [s.replace("cabbage","broccoli") for s in roast_pk["steps"]]
+roast_pk2["batch"] = "The last joint. Any leftovers do Monday's lunch on payday."
+egg_pasta = copy.deepcopy(tuna_pasta)
+egg_pasta["name"] = "Tuna and sweetcorn pasta (Chelsea: eggs on toast)"
+egg_pasta["A"]["tuna"] = 102
+egg_pasta["C"] = {"bread":80,"egg":100,"apple":120}
+egg_pasta["steps"] = ["Aaron: boil the fusilli with the sweetcorn, drain, and stir in a tin of tuna, the yoghurt and pepper.","Chelsea: the last 2 eggs on toast with an apple. Check the best-before date, and use a separate pan and utensils."]
+
+BUDGET = {
+ "2026-12-28":(tuna_pasta,bolog,"Plain pasta with cheese, or a ham sandwich","Plain spaghetti, cheese, broccoli","Shop today. Split the chicken breast into 500g bags and freeze it. Get the Nando's chicken out for tomorrow."),
+ "2026-12-29":(bolog_jkt,nandos_t,"Cheese and ham sandwich, apple","Nuggets, wedges, sprouts","No food bank today. Salmon into the fridge tonight."),
+ "2026-12-30":(nandos_r,salmon1,"Hoops on toast with cheese","Picky tea: ham, chorizo, cheese, berries, wrap","Whole chicken and Friday's Nando's into the fridge tonight."),
+ "2026-12-31":(egg_toast("Any spare toast is fair game."),salmon2,"Ham and cheese wrap, berries","Plain pasta, ham, garlic bread",None),
+ "2027-01-01":(nandos_w,roast_ch,"Plain pasta, cheese, broccoli","Roast chicken, fries, sprouts","New Year's Day. Pork joints (two of them) and 400g of chicken breast into the fridge tonight."),
+ "2027-01-02":(egg_toast("Nice easy weekend one."),bac_mush,"Hoops on toast","Plain pasta, plain chicken, cheese",None),
+ "2027-01-03":(tuna_jkt,roast_pk,"Ham and cheese wrap, apple","Roast pork or ham, cabbage, sprouts","Two joints in the oven today. A bag of chicken breast into the fridge tonight."),
+ "2027-01-04":(pork_rice2,pork_sf,"Cheese and ham sandwich (if she's not at school)","Chicken skewers and rice","Top-up shop today. Chicken for tomorrow's traybake into the fridge."),
+ "2027-01-05":(pork_sf_left,tray,"Noodles with leftover chicken (if she's not at school)","Picky tea: ham, chorizo, cheese, berries, wrap","Food bank until 12. Lunch is ready to reheat. Chicken for the tikka into the fridge tonight."),
+ "2027-01-06":(egg_pasta,tikka,None,"Plain chicken, rice, broccoli","Lamb into the fridge this morning."),
+ "2027-01-07":({"name":"Leftover chicken tikka masala","same_as":"tikka2"},lamb,None,"Nuggets, fries, sprouts","Chicken for tomorrow's pasta into the fridge tonight."),
+ "2027-01-08":(meal("Beans on toast with cheese",{"bread":120,"beans":240,"cheddar":40},{"bread":80,"beans":170,"cheddar":25},["Warm one tin of beans, toast the bread, grate the cheese over."]),bac_tom,None,"Plain pasta, garlic bread, chorizo","Last bag of chicken and the last pork joint into the fridge tonight."),
+ "2027-01-09":(tuna_jkt,wraps9,"Hoops on toast with cheese","Chicken and cheese wrap",None),
+ "2027-01-10":(beans_s,roast_pk2,"Ham and cheese sandwich, apple","Picky tea, or your roast","Last day of the plan. Payday tomorrow."),
+}
+for iso,(l,d_,ml,mt,n) in BUDGET.items():
+    x = at(iso); x.pop("wrap_meat",None)
+    x.update(budget=True, breakfast=B_BFAST, lunch=l, dinner=d_, note=n, mj={"Lunch":ml,"Dinner":mt})
+
+def shop(aisle, name, n, price): return {"aisle":aisle,"name":name,"n":n,"price":price}
+BUDGET_SHOP = [
+ {"id":"2026-12-28","label":"Main shop, Mon 28 Dec","shop":"Mon 28 Dec","items":[
+  shop("Meat","Chicken breast fillets 2kg",1,12.29), shop("Meat","Ham",1,2.50), shop("Meat","Chorizo slices",1,1.75),
+  shop("Fridge","Semi-skimmed milk 4 pints",2,3.50), shop("Fridge","Mature cheddar",2,4.90), shop("Fridge","Fat-free Greek-style yoghurt 1kg",2,3.80),
+  shop("Fruit and veg","Onions 1kg",1,1.00), shop("Fruit and veg","Garlic",1,0.30), shop("Fruit and veg","Bananas x5",2,1.70), shop("Fruit and veg","Broccoli",1,0.65), shop("Fruit and veg","Berries (MJ)",1,2.25),
+  shop("Bakery","Bread 800g",2,1.10), shop("Bakery","Tortilla wraps x8 (check egg-free)",2,2.40),
+  shop("Frozen","Chicken breast nuggets 1kg (check egg-free)",1,3.67), shop("Frozen","French fries 900g",1,2.20), shop("Frozen","Garlic bread (check egg-free)",1,1.00),
+  shop("Tins and dry","Tuna in spring water 4-pack",1,2.49), shop("Tins and dry","Baked beans",3,0.93), shop("Tins and dry","Gravy and stuffing (check egg-free)",1,2.00)],
+  "notes":["Everything else is already in: pasta, rice, potatoes, tinned tomatoes, granola, noodles, hoops, Babybel, sweetcorn, sprouts, cauliflower and the freezer meat. The plan uses about 8kg of potatoes, so grab a bag if you have less than that.",
+           "The meals count on three pork joints of about 1.5kg each. If it's 1.5kg in total, add another 1kg of chicken breast (£7)."]},
+ {"id":"2027-01-04","label":"Top-up, Mon 4 Jan","shop":"Mon 4 Jan","items":[
+  shop("Fridge","Semi-skimmed milk 4 pints",2,3.50), shop("Fridge","Fat-free Greek-style yoghurt 1kg",1,1.90),
+  shop("Fruit and veg","Bananas x5",1,0.85), shop("Fruit and veg","Broccoli",1,0.65), shop("Fruit and veg","Berries (MJ)",1,2.25), shop("Fruit and veg","Carrots 1kg",1,0.75), shop("Fruit and veg","Peppers x3",1,1.40),
+  shop("Bakery","Bread 800g",2,1.10)],
+  "notes":["This has to last to Sun 10 Jan. Payday is Mon 11 Jan."]}]
+for w in BUDGET_SHOP: w["total"] = round(sum(i["price"] for i in w["items"]),2)
+
+
 def resolve(meal):
     if meal and "same_as" in meal:
         m = dict(M[meal["same_as"]]); m["name"] = meal["name"]; m.pop("batch", None)
@@ -348,7 +497,7 @@ for d in DAYS:
     meals.append(["Breakfast", {k:(dict(v) if isinstance(v,dict) else v) for k,v in b.items()}])
     meals.append(["Drinks", MILK])
     if d.get("lunch"): meals.append(["Lunch", {k:(dict(v) if isinstance(v,dict) else v) for k,v in resolve(d["lunch"]).items()}])
-    if d["day"] not in ("Sat","Sun") and not (d.get("cheat") or d.get("offplan")) and d["iso"]!="2027-01-01":
+    if d["day"] not in ("Sat","Sun") and not (d.get("cheat") or d.get("offplan")) and d["iso"]!="2027-01-01" and not d.get("budget"):
         wm = d.get("wrap_meat") or "nandos"
         w = dict(WRAP); w["A"] = {"wrap":62, wm:100, "spinach":20, "cucumber":30}
         w["name"] = "Post-gym wrap (Aaron), " + {"pork_roast":"Sunday's pork","chicken_roast":"Sunday's chicken","beef_roast":"Christmas beef"}.get(wm,"Nando's chicken")
@@ -363,17 +512,20 @@ for d in DAYS:
             gap = targets[w]["kcal"] - sum(macro(m.get(w,{}))["kcal"] for _, m in meals if m)
             if gap > 150:
                 gr = max(15, min(70, int(round((gap-yog*0.55)/4.4/5)*5)))
+                if d.get("budget"):
+                    pud[w] = {"granola":max(15, min(90, int(round(gap/4.4/5)*5)))}
+                    continue
                 pud[w] = {"yoghurt":yog,"granola":gr}
                 if gap > 450: pud[w]["banana"] = 120
                 if w == "A" and gap > 650: pud[w]["pb"] = 20; pud[w]["yoghurt"] = 300
         if pud["A"] or pud["C"]:
             who_ = "Aaron and Chelsea" if pud["A"] and pud["C"] else ("Aaron" if pud["A"] else "Chelsea")
-            meals.append(["Pudding", {"name":f"Pudding ({who_}): yoghurt and granola","A":pud["A"],"C":pud["C"],
+            meals.append(["Pudding", {"name":f"Pudding ({who_}): " + ("granola with some of your milk" if d.get("budget") else "yoghurt and granola"),"A":pud["A"],"C":pud["C"],
               "steps":["Part of dinner, not a snack: it's on days where the meals come in light."]}])
     times = {"Pudding":"19:30","Breakfast":"07:00","Drinks":"All day","Lunch":"11:30","Post-gym":"15:50","Dinner":"19:00"}
     dm = []; tot = {w:{k:0 for k in targets["A"]} for w in "AC"}
     for slot, m in meals:
-        e = {"time":times[slot],"slot":slot,"name":m["name"],"steps":m.get("steps",[]),"batch":m.get("batch"),"note":m.get("note")}
+        e = {"time":times[slot],"slot":slot,"name":m["name"],"steps":m.get("steps",[]),"batch":m.get("batch"),"note":m.get("note"),"mj":d.get("mj",{}).get(slot)}
         for who in "AC":
             items = m.get(who,{})
             e[who] = {"items":[{"name":NAMES[k],"g":g,"unit":"ml" if k=="milk" else "g"} for k,g in items.items()],"macros":macro(items)}
@@ -441,9 +593,7 @@ SHORT_LIFE = {"bread","little_gem","rocket","spinach","beansprouts","mushrooms",
 SKIP = {"oil","olive_oil","soy_rs","gravy","chicken_roast","pork_roast","beef_roast","lamb_roast","nandos"}
 XMAS_VEG = ["Carrots 1kg","Parsnips 500g","Swede","White potatoes 2kg","Sprouts 500g","Red cabbage"]
 WEEKS = [("2026-12-14","2026-12-20","Mon 14 Dec","Week of Mon 14 Dec"),
-         ("2026-12-21","2026-12-27","Mon 21 Dec","Week of Mon 21 Dec (Christmas)"),
-         ("2026-12-28","2027-01-03","Mon 28 Dec","Week of Mon 28 Dec"),
-         ("2027-01-04","2027-01-07","Mon 4 Jan","Mon 4 to Thu 7 Jan (payday Fri 8)")]
+         ("2026-12-21","2026-12-27","Mon 21 Dec","Week of Mon 21 Dec (Christmas)")]
 have = {}
 SHOP = []
 for a, b, day, label in WEEKS:
@@ -498,6 +648,14 @@ for a, b, day, label in WEEKS:
     order = ["Meat","Fridge","Fruit and veg","Christmas veg (8p with Nectar, 18 to 24 Dec)","Bakery","Frozen","Tins and dry"]
     items.sort(key=lambda x:(order.index(x["aisle"]), x["name"]))
     SHOP.append({"id":a,"label":label,"shop":day,"items":items,"notes":notes,"total":round(sum(i["price"] for i in items),2)})
+SHOP += BUDGET_SHOP
+# Sun 27 Dec: out for food (set after the shopping maths so that week's list doesn't move)
+d27 = next(d for d in out if d["iso"]=="2026-12-27")
+d27.update(cheat=True, offplan="Out for food today, so no numbers. Back on plan tomorrow, after the shop.")
+for m in d27["meals"]:
+    if m["slot"]=="Dinner":
+        m.update(name="Out for food", steps=[], batch=None, note="Nothing to cook tonight.")
+        for w in "AC": m[w] = {"items":[],"macros":macro({})}
 for w in SHOP: print(w["label"], "£%.2f"%w["total"], len(w["items"]))
 
 json.dump({"targets":targets,"days":out,"shopping":SHOP}, open("data.json","w"), indent=1)
