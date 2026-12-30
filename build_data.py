@@ -341,7 +341,7 @@ M["burrito_pork"]["steps"] = [
 x = at("2026-12-18"); x.update(dinner=M["burrito_pork"])
 
 # ---------- 28 Dec to 10 Jan: budget fortnight, built round what's already in ----------
-# Shop is about £69 all in. Deload month, so no post-gym wrap. Chelsea can have eggs; Aaron and MJ can't.
+# Shop is about £70 all in, plus about £5 of Iceland party food for New Year's Eve. Deload month, so no post-gym wrap. Chelsea can have eggs; Aaron and MJ can't.
 B_BFAST = {"name":"Granola and yoghurt with fruit",
   "A":{"granola":80,"yoghurt":110,"banana":120},"C":{"granola":40,"yoghurt":85,"orange":120,"milk":100},
   "steps":["Yoghurt, fruit, then the granola. Weigh the granola.","Chelsea: an apple or a few berries work too once the oranges run out."]}
@@ -415,8 +415,8 @@ bac_tom = meal("Chicken, bacon and tomato pasta",
   {"chicken_breast":190,"bacon":50,"tomatoes":200,"onion":50,"fusilli_ww":90},{"chicken_breast":140,"bacon":35,"tomatoes":180,"onion":50,"fusilli_ww":45},
   ["Fry the bacon, then the chicken until cooked through, then the onion and garlic.","Add a tin of tomatoes, or one of the jars of pasta sauce, and simmer for 15 min.","Stir through the pasta."])
 wraps9 = meal("Chicken tikka wraps with mint yoghurt and rice",
-  {"chicken_breast":190,"wrap":62,"tikka_paste":20,"yoghurt":50,"cucumber":60,"peppers":80,"onion":50,"sweetcorn":50,"rice_dry":60,"oil":3},{"chicken_breast":140,"wrap":62,"tikka_paste":15,"yoghurt":50,"cucumber":60,"peppers":80,"onion":50,"sweetcorn":50,"rice_dry":20,"oil":3},
-  ["Slice the chicken. Cook MJ's piece plain first.","Coat the rest in the tikka paste (about 2 tablespoons) with a squeeze of lemon if you have one. Leave it 30 min, or all afternoon in the fridge.","Mint yoghurt: chop a small handful of mint into 100g of yoghurt with a little grated garlic and black pepper.","Fry the peppers and most of the onion in the oil on a high heat, then the chicken for 8–10 min until it's cooked through and charred at the edges.","Warm the wraps. Fill with chicken, peppers, sliced cucumber, a bit of raw onion and the mint yoghurt. Rice and sweetcorn on the side."])
+  {"chicken_breast":190,"wrap":62,"tikka_paste":20,"yoghurt":50,"little_gem":40,"cucumber":60,"peppers":80,"onion":50,"sweetcorn":50,"rice_dry":60,"oil":3},{"chicken_breast":140,"wrap":62,"tikka_paste":15,"yoghurt":50,"little_gem":40,"cucumber":60,"peppers":80,"onion":50,"sweetcorn":50,"rice_dry":20,"oil":3},
+  ["Slice the chicken. Cook MJ's piece plain first.","Coat the rest in the tikka paste (about 2 tablespoons) with a squeeze of lemon if you have one. Leave it 30 min, or all afternoon in the fridge.","Mint yoghurt: chop a small handful of mint into 100g of yoghurt with a little grated garlic and black pepper.","Fry the peppers and most of the onion in the oil on a high heat, then the chicken for 8–10 min until it's cooked through and charred at the edges.","Warm the wraps. Fill with shredded little gem, sliced cucumber, a bit of raw onion, the chicken and peppers, then the mint yoghurt. Rice and sweetcorn on the side."])
 beans_s = meal("Beans and sausages on toast",
   {"beans_saus":400,"bread":80},{"beans_saus":300,"bread":40},
   ["Warm 2 tins, toast the bread, done. Check the tin's label for egg."])
@@ -431,15 +431,21 @@ egg_pasta["A"]["tuna"] = 102
 egg_pasta["C"] = {"bread":80,"egg":100,"apple":120}
 egg_pasta["steps"] = ["Aaron: boil the fusilli with the sweetcorn, drain, and stir in a tin of tuna, the yoghurt and pepper.","Chelsea: the last 2 eggs on toast with an apple. Check the best-before date, and use a separate pan and utensils."]
 
+salmon3 = meal("Salmon and pepper pasta (lunch for three)",
+  {"salmon":150,"fusilli_ww":90,"peppers":80,"onion":50,"yoghurt":30},{"salmon":120,"fusilli_ww":45,"peppers":80,"onion":50,"yoghurt":30},
+  ["Boil about 225g of fusilli for the three of you.","Fry the peppers and onion until soft.","Flake in last night's salmon and heat it until piping hot, then stir in the pasta, yoghurt and black pepper."],
+  "The other half of the salmon, split three ways. The amounts shown are yours and Chelsea's; the rest is your guest's.")
+party = meal("Iceland party food",{},{},
+  ["Three packs is plenty for two. Pick chicken ones for the protein.","Check every pack for egg, including 'may contain'.","MJ has her tea first. Cook the party food from frozen, following each pack.","Put carrot sticks out with it, and yoghurt with garlic as a dip."])
 BUDGET = {
  "2026-12-28":(tuna_pasta,bolog,"Plain pasta with cheese, or a ham sandwich","Plain spaghetti, cheese, broccoli","Sainsbury's order today. Split the chicken breast into 500g bags and freeze it. Get the Nando's chicken out for tomorrow."),
  "2026-12-29":(bolog_jkt,nandos_t,"Cheese and ham sandwich, apple","Nuggets, wedges, sprouts","No food bank today. Salmon into the fridge tonight."),
  "2026-12-30":(nandos_r,salmon1,"Hoops on toast with cheese","Picky tea: ham, chorizo, cheese, strawberries and blueberries, wrap","Whole chicken and Friday's Nando's into the fridge tonight."),
- "2026-12-31":(egg_toast("Any spare toast is fair game."),salmon2,"Ham and cheese wrap, berries","Plain pasta, ham, garlic bread",None),
+ "2026-12-31":(salmon3,party,"Ham and cheese wrap, berries","Plain pasta, ham, garlic bread","Iceland trip early: shops can shut early on New Year's Eve."),
  "2027-01-01":(nandos_w,roast_ch,"Plain pasta, cheese, broccoli","Roast chicken, fries, sprouts","New Year's Day. Pork joints (two of them) and 400g of chicken breast into the fridge tonight."),
  "2027-01-02":(egg_toast("Nice easy weekend one."),bac_mush,"Hoops on toast","Plain pasta, plain chicken, cheese",None),
  "2027-01-03":(tuna_jkt,roast_pk,"Ham and cheese wrap, apple","Roast pork or ham, cabbage, sprouts","Two joints in the oven today. A bag of chicken breast into the fridge tonight."),
- "2027-01-04":(pork_rice2,pork_sf,"Cheese and ham sandwich (if she's not at school)","Chicken skewers and rice","Small top-up today: bananas, broccoli, berries, mint and a cucumber. Chicken for tomorrow's traybake into the fridge."),
+ "2027-01-04":(pork_rice2,pork_sf,"Cheese and ham sandwich (if she's not at school)","Chicken skewers and rice","Small top-up today: bananas, broccoli, berries, mint, little gem and a cucumber. Chicken for tomorrow's traybake into the fridge."),
  "2027-01-05":(pork_sf_left,tray,"Noodles with leftover chicken (if she's not at school)","Picky tea: ham, chorizo, cheese, raspberries and blueberries, wrap","Food bank until 12. Lunch is ready to reheat. Chicken for the tikka into the fridge tonight."),
  "2027-01-06":(egg_pasta,tikka,None,"Plain chicken, rice, broccoli","Lamb into the fridge this morning."),
  "2027-01-07":({"name":"Leftover chicken tikka masala","same_as":"tikka2"},lamb,None,"Nuggets, fries, sprouts","Chicken for tomorrow's pasta into the fridge tonight."),
@@ -450,6 +456,8 @@ BUDGET = {
 for iso,(l,d_,ml,mt,n) in BUDGET.items():
     x = at(iso); x.pop("wrap_meat",None)
     x.update(budget=True, breakfast=B_BFAST, lunch=l, dinner=d_, note=n, mj={"Lunch":ml,"Dinner":mt})
+
+at("2026-12-31").update(offplan="New Year's Eve. Salmon for lunch with a guest, party food for two in the evening. No numbers today.")
 
 def shop(aisle, name, n, price): return {"aisle":aisle,"name":name,"n":n,"price":price}
 BUDGET_SHOP = [
@@ -466,8 +474,8 @@ BUDGET_SHOP = [
            "Everything else is already in: pasta, rice, potatoes, tinned tomatoes, granola, noodles, hoops, Babybel, sweetcorn, sprouts, cauliflower and the freezer meat. The plan uses about 8kg of potatoes, so grab a bag if you have less than that.",
            "The meals count on three pork joints of about 1.5kg each. If it's 1.5kg in total, add another 1kg of chicken breast (£7)."]},
  {"id":"2027-01-04","label":"Top-up, Mon 4 Jan","shop":"Mon 4 Jan","items":[
-  shop("Fruit and veg","Bananas x5",1,0.85), shop("Fruit and veg","Broccoli",1,0.65), shop("Fruit and veg","Fresh mint 30g",1,0.55), shop("Fruit and veg","Cucumber",1,0.99), shop("Fruit and veg","Fresh raspberries 150g (MJ)",1,2.30), shop("Fruit and veg","Fresh blueberries 150g (MJ)",1,2.20)],
-  "notes":["Just the fresh bits, from any shop. This has to last to Sun 10 Jan. Payday is Mon 11 Jan.","The mint and cucumber are for Saturday's tikka wraps. Stand the mint in a glass of water in the fridge."]}]
+  shop("Fruit and veg","Bananas x5",1,0.85), shop("Fruit and veg","Broccoli",1,0.65), shop("Fruit and veg","Fresh mint 30g",1,0.55), shop("Fruit and veg","Cucumber",1,0.99), shop("Fruit and veg","Little gem x2",1,0.85), shop("Fruit and veg","Fresh raspberries 150g (MJ)",1,2.30), shop("Fruit and veg","Fresh blueberries 150g (MJ)",1,2.20)],
+  "notes":["Just the fresh bits, from any shop. This has to last to Sun 10 Jan. Payday is Mon 11 Jan.","The mint, cucumber and little gem are for Saturday's tikka wraps. Stand the mint in a glass of water in the fridge."]}]
 for w in BUDGET_SHOP: w["total"] = round(sum(i["price"] for i in w["items"]),2)
 
 
