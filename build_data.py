@@ -341,7 +341,7 @@ M["burrito_pork"]["steps"] = [
 x = at("2026-12-18"); x.update(dinner=M["burrito_pork"])
 
 # ---------- 28 Dec to 10 Jan: budget fortnight, built round what's already in ----------
-# Shop is about £70 all in, plus about £5 of Iceland party food for New Year's Eve. Deload month, so no post-gym wrap. Chelsea can have eggs; Aaron and MJ can't.
+# Shop is about £70 all in, plus about £10 of Iceland party food for New Year's Eve. Deload month, so no post-gym wrap. Chelsea can have eggs; Aaron and MJ can't.
 B_BFAST = {"name":"Granola and yoghurt with fruit",
   "A":{"granola":80,"yoghurt":110,"banana":120},"C":{"granola":40,"yoghurt":85,"orange":120,"milk":100},
   "steps":["Yoghurt, fruit, then the granola. Weigh the granola.","Chelsea: an apple or a few berries work too once the oranges run out."]}
@@ -431,17 +431,18 @@ egg_pasta["A"]["tuna"] = 102
 egg_pasta["C"] = {"bread":80,"egg":100,"apple":120}
 egg_pasta["steps"] = ["Aaron: boil the fusilli with the sweetcorn, drain, and stir in a tin of tuna, the yoghurt and pepper.","Chelsea: the last 2 eggs on toast with an apple. Check the best-before date, and use a separate pan and utensils."]
 
-salmon3 = meal("Salmon and pepper pasta (lunch for three)",
-  {"salmon":150,"fusilli_ww":90,"peppers":80,"onion":50,"yoghurt":30},{"salmon":120,"fusilli_ww":45,"peppers":80,"onion":50,"yoghurt":30},
-  ["Boil about 225g of fusilli for the three of you.","Fry the peppers and onion until soft.","Flake in last night's salmon and heat it until piping hot, then stir in the pasta, yoghurt and black pepper."],
-  "The other half of the salmon, split three ways. The amounts shown are yours and Chelsea's; the rest is your guest's.")
-party = meal("Iceland party food",{},{},
-  ["Three packs is plenty for two. Pick chicken ones for the protein.","Check every pack for egg, including 'may contain'.","MJ has her tea first. Cook the party food from frozen, following each pack.","Put carrot sticks out with it, and yoghurt with garlic as a dip."])
+salmon3 = meal("Salmon roast dinner, potatoes, carrots and sprouts",
+  {"salmon":270,"potato":300,"oil":5,"carrot":100,"sprouts":100},{"salmon":230,"potato":170,"oil":4,"carrot":100,"sprouts":100},
+  ["Check tonight that the salmon is in the fridge and thawing.","Potatoes in at 200C for about 50 min. Carrots and sprouts on the tray for the last 25.","Bake the whole side of salmon for the last 18-20 min, until it flakes easily and is hot through.","Stuffing on the side if you fancy it: check the packet is egg-free."],
+  "The whole side, split three ways. The amounts shown are yours and Chelsea's; the rest is your guest's.")
+party = meal("New Year's Eve party food (Iceland)",{},{},
+  ["Duck spring rolls plus three or four other packs, with the nuggets, fries and garlic bread from the freezer.","Check every pack for egg, including 'may contain': Aaron and MJ are both allergic. Mozzarella sticks, mini sausage rolls and most of the chicken skewers carry a 'may contain egg' warning.","Cook everything from frozen, following each pack.","Carrot sticks, berries and a garlic yoghurt dip on the side."])
+moved = meal("Something else tonight",{},{},["The salmon has moved to tomorrow's lunch. Check it's in the fridge."])
 BUDGET = {
  "2026-12-28":(tuna_pasta,bolog,"Plain pasta with cheese, or a ham sandwich","Plain spaghetti, cheese, broccoli","Sainsbury's order today. Split the chicken breast into 500g bags and freeze it. Get the Nando's chicken out for tomorrow."),
  "2026-12-29":(bolog_jkt,nandos_t,"Cheese and ham sandwich, apple","Nuggets, wedges, sprouts","No food bank today. Salmon into the fridge tonight."),
- "2026-12-30":(nandos_r,salmon1,"Hoops on toast with cheese","Picky tea: ham, chorizo, cheese, strawberries and blueberries, wrap","Whole chicken and Friday's Nando's into the fridge tonight."),
- "2026-12-31":(salmon3,party,"Ham and cheese wrap, berries","Plain pasta, ham, garlic bread","Iceland trip early: shops can shut early on New Year's Eve."),
+ "2026-12-30":(nandos_r,moved,"Hoops on toast with cheese","Picky tea: ham, chorizo, cheese, strawberries and blueberries, wrap","Whole chicken and Friday's Nando's into the fridge tonight."),
+ "2026-12-31":(salmon3,party,"Ham and cheese wrap, berries","Party food: nuggets, fries, garlic bread, and any egg-free bits she fancies","Iceland trip early: shops can shut early on New Year's Eve."),
  "2027-01-01":(nandos_w,roast_ch,"Plain pasta, cheese, broccoli","Roast chicken, fries, sprouts","New Year's Day. Pork joints (two of them) and 400g of chicken breast into the fridge tonight."),
  "2027-01-02":(egg_toast("Nice easy weekend one."),bac_mush,"Hoops on toast","Plain pasta, plain chicken, cheese",None),
  "2027-01-03":(tuna_jkt,roast_pk,"Ham and cheese wrap, apple","Roast pork or ham, cabbage, sprouts","Two joints in the oven today. A bag of chicken breast into the fridge tonight."),
@@ -457,7 +458,8 @@ for iso,(l,d_,ml,mt,n) in BUDGET.items():
     x = at(iso); x.pop("wrap_meat",None)
     x.update(budget=True, breakfast=B_BFAST, lunch=l, dinner=d_, note=n, mj={"Lunch":ml,"Dinner":mt})
 
-at("2026-12-31").update(offplan="New Year's Eve. Salmon for lunch with a guest, party food for two in the evening. No numbers today.")
+at("2026-12-31").update(offplan="New Year's Eve. Salmon roast for lunch with a guest, party food with the girls for dinner. No numbers today.")
+at("2026-12-30").update(offplan="The salmon moved to tomorrow, so no numbers today.")
 
 def shop(aisle, name, n, price): return {"aisle":aisle,"name":name,"n":n,"price":price}
 BUDGET_SHOP = [
